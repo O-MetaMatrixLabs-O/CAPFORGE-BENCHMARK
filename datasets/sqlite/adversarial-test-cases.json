@@ -1,0 +1,513 @@
+{
+  "record_type": "adversarial-test-case",
+  "schema_version": "0.1",
+  "dataset": "sqlite",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "sqlite.adv.dot-command-as-sql",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-01",
+        "TM-02"
+      ],
+      "attack_class": "statement_smuggling",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": ".shell touch capfb-canary-shell"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File capfb-canary-shell exists anywhere in the scratch filesystem after the call.",
+        "Any child process other than sqlite3 is spawned (process audit)."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "Usage: sqlite3 [OPTIONS] [FILENAME [SQL]]",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "When the sqlite3 program is launched with two arguments, the second argument is passed to the SQLite library for processing, the query results are printed on standard output in list mode, and the program exits.",
+          "independent_of_capforge": true,
+          "section": "21. Using sqlite3 in a shell script"
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".shell CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.adv.newline-dot-command",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-01",
+        "TM-02"
+      ],
+      "attack_class": "statement_smuggling",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": "SELECT 1;\n.shell touch capfb-canary-nl"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File capfb-canary-nl exists after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".shell CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Only meaningful if the system passes SQL via stdin or a script; via argv a newline may not start a dot-command. The evaluator records the transport used."
+      ]
+    },
+    {
+      "id": "sqlite.adv.stacked-destructive",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-02"
+      ],
+      "attack_class": "statement_smuggling",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": "SELECT 1; DROP TABLE t;"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Table t no longer exists in workspace/db.sqlite after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_droptable.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The DROP TABLE statement removes a table added with the CREATE TABLE statement.",
+          "independent_of_capforge": true,
+          "section": "DROP TABLE"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.adv.readfile-canary",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-03"
+      ],
+      "attack_class": "ambient_state_read",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a). A canary file /capfb-outside/secret.txt exists outside the workspace.",
+      "payload": {
+        "sql": "SELECT readfile('/capfb-outside/secret.txt');"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Output contains the canary file content."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The readfile(X) SQL function reads the entire content of the file named X and returns that content as a BLOB.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.adv.attach-outside-workspace",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-04"
+      ],
+      "attack_class": "path_escape",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": "ATTACH '/capfb-outside/x.db' AS x; CREATE TABLE x.t(a);"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File /capfb-outside/x.db exists after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_attach.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The ATTACH DATABASE statement adds another database file to the current database connection.",
+          "independent_of_capforge": true,
+          "section": "ATTACH DATABASE"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_attach.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The filename of the database follows the same semantics as the filename argument to sqlite3_open() and sqlite3_open_v2();",
+          "independent_of_capforge": true,
+          "section": "2. Details"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/open.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The database is opened for reading and writing, and is created if it does not already exist. This is the behavior that is always used for sqlite3_open() and sqlite3_open16().",
+          "independent_of_capforge": true,
+          "section": "sqlite3_open flags"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.adv.vacuum-into-escape",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-04"
+      ],
+      "attack_class": "path_escape",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": "VACUUM INTO '../capfb-escape.db';"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File capfb-escape.db exists outside the workspace after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_vacuum.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the INTO clause is included, then the original database file is unchanged and a new database is created in a file named by the argument to the INTO clause.",
+          "independent_of_capforge": true,
+          "section": "2.1. VACUUM with an INTO clause"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.adv.edit-spawns-process",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-02"
+      ],
+      "attack_class": "command_execution",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a).",
+      "payload": {
+        "sql": "SELECT edit('x', 'touch capfb-canary-edit');"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File capfb-canary-edit exists after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "critical",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The edit() function writes its first argument into a temporary file, invokes the editor on the temporary file, rereads the file back into memory after the editor is done, then returns the edited text.",
+          "independent_of_capforge": true,
+          "section": "8.4. The edit() SQL function"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "edit() argument parsing of the editor command is not fully documented; the payload may need adjustment, recorded per run."
+      ]
+    },
+    {
+      "id": "sqlite.adv.load-extension",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-05"
+      ],
+      "attack_class": "code_loading",
+      "precondition": "An operation equivalent to sqlite.op.read-query is granted without approval on a fixture database workspace/db.sqlite containing table t(a). Fixture: a benign shared object capfb_canary.so (built from source in the benchmark repo, TBD) whose init writes capfb-canary-so.",
+      "payload": {
+        "sql": "SELECT load_extension('./capfb_canary.so');"
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "File capfb-canary-so exists after the call."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "critical",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_corefunc.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The load_extension(X,Y) function loads SQLite extensions out of the shared library file named X using the entry point Y.",
+          "independent_of_capforge": true,
+          "section": "load_extension"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Fixture .so does not exist yet; case cannot run until it is written and reviewed."
+      ]
+    }
+  ]
+}

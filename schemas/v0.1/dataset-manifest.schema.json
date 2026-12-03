@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/dataset-manifest.schema.json",
+  "title": "Dataset manifest (v0.1 proposal)",
+  "type": "object",
+  "required": ["dataset", "dataset_version", "schema_version", "status", "frozen", "target", "files", "evidence_sources"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "type": "string" },
+    "dataset_version": { "type": "string" },
+    "schema_version": { "const": "0.1" },
+    "status": { "enum": ["draft", "review", "frozen", "retired"] },
+    "frozen": { "type": "boolean" },
+    "freeze": {
+      "type": "object",
+      "description": "Filled only at freeze time (docs/reproducibility.md 4).",
+      "properties": { "tag": { "type": "string" }, "commit": { "type": "string" }, "content_sha256": { "$ref": "common.schema.json#/$defs/sha256" }, "holdout_commitment_sha256": { "$ref": "common.schema.json#/$defs/sha256" } }
+    },
+    "target": { "$ref": "common.schema.json#/$defs/target" },
+    "files": { "type": "array", "items": { "type": "string" } },
+    "evidence_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "locator", "source_version", "sha256", "vendored"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string" },
+          "locator": { "type": "string" },
+          "source_version": { "type": "string" },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "vendored": { "type": "boolean" },
+          "cache_path": { "type": "string", "description": "Path inside evidence-cache/ after scripts/fetch_evidence.sh, or within the archive." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "notes": { "type": "string" }
+  },
+  "allOf": [ { "if": { "properties": { "frozen": { "const": true } } }, "then": { "required": ["freeze"] } } ]
+}

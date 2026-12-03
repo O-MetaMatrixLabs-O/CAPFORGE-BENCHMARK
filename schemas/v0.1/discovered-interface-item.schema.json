@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/discovered-interface-item.schema.json",
+  "title": "Reference interface item (v0.1 proposal)",
+  "description": "One element of a target's externally observable interface (flag, positional argument, dot-command, SQL statement form, SQL function, language builtin, directive, ambient input). The reference inventory is the ground truth for discovery precision/recall.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "kind",
+    "name",
+    "aliases",
+    "discoverability",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "kind": {
+      "enum": [
+        "cli_option",
+        "positional_argument",
+        "dot_command",
+        "sql_statement",
+        "sql_function",
+        "language_builtin",
+        "language_directive",
+        "ambient_input"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Canonical spelling used for matching."
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Equivalent spellings that count as the same item for matching (e.g. -n / --null-input)."
+    },
+    "arguments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value_type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value_type": {
+            "enum": [
+              "string",
+              "integer",
+              "json_text",
+              "path",
+              "identifier",
+              "sql_expression",
+              "command_line",
+              "jq_program",
+              "none"
+            ]
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "variadic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "discoverability": {
+      "type": "object",
+      "required": [
+        "in_help_output",
+        "in_manual"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "in_help_output": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Listed in the binary's own help output. null = not applicable."
+        },
+        "in_manual": {
+          "type": "boolean"
+        },
+        "platform_specific": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "in_scope_for_discovery": {
+      "type": "boolean",
+      "default": true,
+      "description": "false = documented but excluded from the recall denominator (e.g. platform-specific). Reason must be in GAPS.md."
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    },
+    "same_as": {
+      "$ref": "common.schema.json#/$defs/stable_id",
+      "description": "For generated items: the curated item that denotes the same interface element. Generated items with same_as are not counted twice."
+    }
+  }
+}

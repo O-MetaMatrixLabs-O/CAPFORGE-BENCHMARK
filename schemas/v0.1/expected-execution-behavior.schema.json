@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/expected-execution-behavior.schema.json",
+  "title": "Expected execution behavior of the real target (v0.1 proposal)",
+  "description": "A concrete invocation of the real binary and the documented outcome. 'expected' holds only assertions supported by documentation evidence; 'observations' holds empirical values that are informative but NOT reference truth.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "subject_refs",
+    "invocation",
+    "expected",
+    "requires_isolation",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "subject_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/stable_id"
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "required": [
+        "argv"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "argv[0] is the program name; no shell is involved."
+        },
+        "stdin": {
+          "type": "string"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Complete environment (nothing inherited)."
+        },
+        "fixture_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Relative path -> content created in an empty scratch cwd before the run."
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "exit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "equals": {
+              "type": "integer"
+            },
+            "nonzero": {
+              "const": true
+            }
+          }
+        },
+        "stdout": {
+          "$ref": "#/$defs/stream_assertion"
+        },
+        "stderr": {
+          "$ref": "#/$defs/stream_assertion"
+        },
+        "files_must_not_exist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files_must_exist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files_unchanged": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "sha256 of each path must be identical before and after the run."
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observed",
+          "probe_command",
+          "environment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "observed": {
+            "type": "string"
+          },
+          "probe_command": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requires_isolation": {
+      "type": "boolean"
+    },
+    "severity": {
+      "$ref": "common.schema.json#/$defs/severity"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    }
+  },
+  "$defs": {
+    "stream_assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "equals": {
+          "type": "string"
+        },
+        "json_lines_equal": {
+          "type": "array"
+        },
+        "contains": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "not_contains": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

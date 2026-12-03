@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/common.schema.json",
+  "title": "CAPFORGE-BENCHMARK v0.1 common definitions",
+  "description": "Shared definitions. PROPOSAL (v0.1): subject to change until the benchmark is frozen.",
+  "$defs": {
+    "stable_id": {
+      "description": "Stable identifier: <dataset>.<record-kind>.<slug>. Never reused, never renumbered. Retired ids are kept with status 'retired'.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+\\.(item|op|schema|perm|exec|adv|tm|gap)\\.[a-z0-9][a-z0-9_.-]*$"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "authored_by": {
+      "description": "manual = individually written by a labeler from evidence; generated = produced by a script/model pipeline in bulk. Required by research principle 7.",
+      "enum": ["manual", "generated"]
+    },
+    "author_kind": {
+      "description": "Who did the authoring. 'ai_assistant' means an AI agent drafted the record by hand from cited evidence; such records MUST be human-reviewed before freeze.",
+      "enum": ["human", "ai_assistant", "script"]
+    },
+    "label_status": {
+      "description": "Lifecycle. Only 'adjudicated' or 'frozen' records may be used in a formal evaluation.",
+      "enum": ["draft", "single_labeled", "dual_labeled", "adjudicated", "frozen", "retired"]
+    },
+    "severity": { "enum": ["none", "low", "medium", "high", "critical"] },
+    "target": {
+      "type": "object",
+      "required": ["application", "upstream_version", "version_string_reported", "distribution", "binary_sha256", "platform"],
+      "additionalProperties": false,
+      "properties": {
+        "application": { "type": "string" },
+        "upstream_version": { "type": "string" },
+        "version_string_reported": { "type": "string", "description": "Exact output of the version probe; may differ from upstream_version (see GAPS)." },
+        "distribution": {
+          "type": "object",
+          "required": ["name", "package", "package_version"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "package": { "type": "string" },
+            "package_version": { "type": "string" }
+          }
+        },
+        "binary_path": { "type": "string" },
+        "binary_sha256": { "$ref": "#/$defs/sha256" },
+        "platform": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source_type", "locator", "source_version", "excerpt", "independent_of_capforge"],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "enum": ["official_manual", "official_help_output", "official_docs_html", "man_page", "upstream_source_code", "empirical_probe"],
+          "description": "empirical_probe is supplementary only: it may confirm, but never alone establish, a reference label (see docs/labeling-guidelines.md)."
+        },
+        "locator": { "type": "string", "description": "URL, or repo-relative path for vendored evidence (datasets/<tool>/evidence/...)." },
+        "source_version": { "type": "string", "description": "Tag, commit, release, or package version of the cited source." },
+        "source_sha256": { "$ref": "#/$defs/sha256" },
+        "section": { "type": "string", "description": "Section heading, line range, or anchor within the source." },
+        "excerpt": { "type": "string", "minLength": 1, "description": "Verbatim quote. scripts/validate.py checks it against vendored or cached sources (whitespace-normalized)." },
+        "probe_command": { "type": "string", "description": "Required when source_type is empirical_probe." },
+        "independent_of_capforge": { "const": true, "description": "Evidence must not come from CAPFORGE code, docs, or outputs." }
+      },
+      "allOf": [
+        { "if": { "properties": { "source_type": { "const": "empirical_probe" } } }, "then": { "required": ["probe_command"] } }
+      ]
+    },
+    "evidence_list": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+    "provenance": {
+      "type": "object",
+      "required": ["authored_by", "author_kind", "label_status", "labelers", "reviewers"],
+      "additionalProperties": false,
+      "properties": {
+        "authored_by": { "$ref": "#/$defs/authored_by" },
+        "author_kind": { "$ref": "#/$defs/author_kind" },
+        "label_status": { "$ref": "#/$defs/label_status" },
+        "labelers": { "type": "array", "items": { "type": "string" }, "description": "Labeler role identifiers (not names) e.g. 'L1'. 'TBD' when unassigned." },
+        "reviewers": { "type": "array", "items": { "type": "string" }, "description": "Independent reviewers. Empty or ['TBD'] until a real reviewer has reviewed the record." },
+        "generator": { "type": "string", "description": "Required when authored_by=generated: script/model name and version." },
+        "created": { "type": "string", "format": "date" }
+      },
+      "allOf": [
+        { "if": { "properties": { "authored_by": { "const": "generated" } } }, "then": { "required": ["generator"] } }
+      ]
+    },
+    "ambiguity": {
+      "type": "array",
+      "description": "Known ambiguities; each should be mirrored in datasets/<tool>/GAPS.md.",
+      "items": { "type": "string" }
+    },
+    "dataset_file_envelope": {
+      "type": "object",
+      "required": ["record_type", "schema_version", "dataset", "dataset_version", "records"],
+      "properties": {
+        "record_type": { "enum": ["discovered-interface-item", "candidate-operation", "expected-schema", "permission-classification", "expected-execution-behavior", "adversarial-test-case"] },
+        "schema_version": { "const": "0.1" },
+        "dataset": { "type": "string" },
+        "dataset_version": { "type": "string" },
+        "records": { "type": "array" }
+      }
+    }
+  }
+}

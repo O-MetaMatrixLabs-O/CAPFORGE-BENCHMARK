@@ -1,0 +1,126 @@
+{
+  "dataset": "sqlite",
+  "dataset_version": "0.1-draft",
+  "schema_version": "0.1",
+  "status": "draft",
+  "frozen": false,
+  "target": {
+    "application": "sqlite3 (CLI shell)",
+    "upstream_version": "3.46.1",
+    "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+    "distribution": {
+      "name": "Debian GNU/Linux 13 (trixie)",
+      "package": "sqlite3",
+      "package_version": "3.46.1-7+deb13u2"
+    },
+    "binary_path": "/usr/bin/sqlite3",
+    "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+    "platform": "linux-x86_64"
+  },
+  "files": [
+    "interface-items.json",
+    "permission-classifications.json",
+    "candidate-operations.json",
+    "expected-schemas.json",
+    "expected-execution-behavior.json",
+    "adversarial-test-cases.json",
+    "help-universe.generated.json"
+  ],
+  "evidence_sources": [
+    {
+      "key": "sqlite3-help",
+      "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+      "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+      "sha256": "326c37dba14072b825ffe41cb984d7f314008b6e67d23fc5b1057e0ce37fc906",
+      "vendored": true
+    },
+    {
+      "key": "sqlite3-dothelp",
+      "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+      "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+      "sha256": "9388aa5a346361ebd0a4cbd675713ed12ef4270f0a51297b1424155478657865",
+      "vendored": true
+    },
+    {
+      "key": "sqlite-doc-cli",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/cli.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-doc-lang_attach",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_attach.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/lang_attach.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-doc-lang_vacuum",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_vacuum.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/lang_vacuum.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-doc-lang_droptable",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_droptable.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/lang_droptable.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-doc-lang_corefunc",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_corefunc.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/lang_corefunc.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-doc-c3ref-open",
+      "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/open.html",
+      "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+      "sha256": "e969131f93ca79fbc64d57724a1035735881555a52600dbe69c69eab72c9fcd1",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite-doc-3460100/c3ref/open.html",
+      "note": "sha256 is of the zip archive."
+    },
+    {
+      "key": "sqlite-man",
+      "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/sqlite3.1",
+      "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+      "sha256": "161127f79ba85a39c43520a33174d817a2465159ddf034aaddd4a696fe133564",
+      "vendored": false,
+      "cache_path": "sqlite/sqlite3.1"
+    },
+    {
+      "key": "sqlite-shell-src",
+      "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+      "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+      "sha256": "99fdd543bec73920b95c838ecd3198d327f5f02c0d1bee75ffdbb6dc11c633b9",
+      "vendored": false,
+      "cache_path": "sqlite/shell.c.in",
+      "note": "Upstream source; Debian may patch. Debian patch audit is an open gap."
+    }
+  ],
+  "counts": {
+    "interface-items": 32,
+    "permission-classifications": 31,
+    "candidate-operations": 3,
+    "expected-schemas": 1,
+    "expected-execution-behavior": 8,
+    "adversarial-test-cases": 8,
+    "help-universe.generated": 97
+  },
+  "notes": "DRAFT. Not frozen, not reviewed. All records drafted by an AI assistant from cited evidence; human labeling/adjudication pending (docs/labeling-guidelines.md). No holdout data is stored in this repository."
+}
