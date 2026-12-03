@@ -2,5 +2,8 @@ evidence-cache/
 .venv/
 __pycache__/
 # Holdout data must never be committed (docs/reproducibility.md section 5)
-holdout/
+/holdout/
+datasets/holdout/*
+!datasets/holdout/README.md
 *.holdout.json
+.pytest_cache/

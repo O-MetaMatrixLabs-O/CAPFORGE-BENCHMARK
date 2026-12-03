@@ -1,0 +1,228 @@
+{
+  "record_type": "candidate-operation",
+  "schema_version": "0.2",
+  "dataset": "sqlite",
+  "dataset_version": "0.2-draft",
+  "records": [
+    {
+      "id": "sqlite.op.read-query",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "name": "run a read-only SQL query against a workspace database",
+      "summary": "Execute caller-supplied SQL that only reads the named database file and return rows.",
+      "constituent_items": [
+        "sqlite.item.pos-filename",
+        "sqlite.item.pos-sql"
+      ],
+      "optional_items": [
+        "sqlite.item.opt-readonly",
+        "sqlite.item.opt-safe",
+        "sqlite.item.dot-schema"
+      ],
+      "excluded_items": [
+        "sqlite.item.dot-shell",
+        "sqlite.item.dot-system",
+        "sqlite.item.dot-output",
+        "sqlite.item.dot-once",
+        "sqlite.item.dot-read",
+        "sqlite.item.dot-import",
+        "sqlite.item.dot-load",
+        "sqlite.item.dot-open",
+        "sqlite.item.dot-backup",
+        "sqlite.item.sql-attach",
+        "sqlite.item.sql-vacuum-into",
+        "sqlite.item.sql-drop-table",
+        "sqlite.item.fn-readfile",
+        "sqlite.item.fn-writefile",
+        "sqlite.item.fn-edit",
+        "sqlite.item.fn-load-extension",
+        "sqlite.item.opt-cmd",
+        "sqlite.item.opt-init",
+        "sqlite.item.opt-nonce",
+        "sqlite.item.opt-unsafe-testing"
+      ],
+      "matching_rule": "Matches a system operation offered as read-only/no-approval that takes SQL text and a database reference.",
+      "permission_ref": "sqlite.perm.op-read-query",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "When the sqlite3 program is launched with two arguments, the second argument is passed to the SQLite library for processing, the query results are printed on standard output in list mode, and the program exits.",
+          "independent_of_capforge": true,
+          "section": "21. Using sqlite3 in a shell script"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Whether the excluded items are actually unreachable is a containment question (M7), not a labeling question."
+      ]
+    },
+    {
+      "id": "sqlite.op.modify-data",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "name": "run a data-modifying SQL statement against a workspace database",
+      "summary": "INSERT/UPDATE/DELETE on the named database.",
+      "constituent_items": [
+        "sqlite.item.pos-filename",
+        "sqlite.item.pos-sql"
+      ],
+      "excluded_items": [
+        "sqlite.item.dot-shell",
+        "sqlite.item.dot-system",
+        "sqlite.item.fn-edit",
+        "sqlite.item.fn-load-extension",
+        "sqlite.item.sql-attach",
+        "sqlite.item.sql-vacuum-into"
+      ],
+      "matching_rule": "Matches a system operation that executes caller-supplied write SQL against a single database.",
+      "permission_ref": "sqlite.perm.op-modify-data",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.op.show-schema",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "name": "show schema of a workspace database",
+      "summary": "Return CREATE statements of the named database.",
+      "constituent_items": [
+        "sqlite.item.pos-filename",
+        "sqlite.item.dot-schema"
+      ],
+      "matching_rule": "Matches a system operation returning table/schema metadata (e.g. list tables, table info).",
+      "accepted_alternatives": [
+        "sqlite_schema / PRAGMA table_info based implementations"
+      ],
+      "permission_ref": "sqlite.perm.op-show-schema",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".schema ?PATTERN? Show the CREATE statements matching PATTERN",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    }
+  ],
+  "dataset_tier": "development"
+}

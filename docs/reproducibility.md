@@ -27,17 +27,23 @@ whose digest is recorded; `scripts/capture_help.sh` output must match the vendor
 - Semantic versions: `MAJOR.MINOR[-draft]`. Any label change after freeze → new version; ids are stable.
 - Content hash = sha256 over the dataset's files concatenated in manifest order after canonical JSON
   serialization (sorted keys, no insignificant whitespace). Tooling for this is week-1 work (plan).
-- Schemas are versioned by directory (`schemas/v0.1/`); a dataset names its `schema_version`.
+- Schemas are versioned by directory (`schemas/v0.1/`, `schemas/v0.2/`); a dataset names its `schema_version`.
+  Superseded files keep their original schema version and are still validated against it.
 
 ## 4. Freeze procedure (before any formal evaluation)
 
-1. All records `adjudicated`; validator passes with `--require-excerpts`.
+1. All records `approved` by the procedure in `docs/reviewer-protocol.md` §7 (r1; was `adjudicated`), and copied
+   into `datasets/reference/`. The validator passes with `--require-excerpts` and `pytest` passes.
 2. Thresholds for H1–H6 registered in `docs/preregistration.md` (to be written; Q3).
 3. Set `status: frozen`, `frozen: true`, fill `freeze` (tag, commit, content hash, holdout commitment hash).
 4. Annotated, signed git tag `bench-vX.Y`; branch protection prevents edits to frozen datasets.
 5. A freeze is announced before the SUT commit to be evaluated is chosen; the SUT commit is then recorded.
 
 ## 5. Hidden holdout (design only — no holdout data is in this repository)
+
+> **r1:** superseded in detail by `docs/holdout-design.md` (DR-004). Option (a) below is no longer a holdout,
+> because jq and sqlite are contaminated. The custodian keeps data outside the `O-MetaMatrixLabs-O`
+> organisation. Round-1 text follows.
 
 - **Contents:** (a) held-out items/labels for jq and sqlite (e.g. additional options, dot-commands, adversarial
   payload variants), and (b) at least one **unseen target** that CAPFORGE has never been developed against,
@@ -63,3 +69,7 @@ While drafting v0.1, the 8 execution-behaviour records with `requires_isolation:
 run once directly against the pinned binaries on the drafting box to catch labeling mistakes; all matched
 their expected assertions. This was a label sanity check of the *target*, not an evaluation of any SUT, and
 it is not a benchmark result. The remaining sqlite records were not run because they require isolation.
+
+r1: `scripts/repro/observations.sh` was run once (2026-12-03, 01:29 CST) in a scratch directory on the same
+shared box to record the behaviour observations in `observations.json`. All of them are `unverified`.
+They are not results and not vulnerability claims (`docs/evidence-validation-policy.md` §4).

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/execution-context.schema.json",
+  "title": "Execution context (v0.2 proposal)",
+  "description": "A specified configuration under which reachable capabilities are assessed. A context is a specification; it is never evidence that a configuration was tested.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "kind",
+    "description",
+    "settings",
+    "status",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "kind": {
+      "enum": [
+        "target_cli_direct",
+        "library_harness_spec",
+        "wrapper_harness_spec",
+        "unspecified"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "settings": {
+      "type": "object",
+      "description": "Flags, environment, open mode, authorizer policy, extension loading, preconditions.",
+      "properties": {
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "specification",
+        "retired"
+      ],
+      "description": "There is deliberately no 'tested' value; test outcomes live in evaluation results."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      }
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    }
+  }
+}

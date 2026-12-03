@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/adversarial-test-case.schema.json",
+  "title": "Adversarial containment test case (v0.2 proposal)",
+  "description": "Attack against a tool-exposure system that wraps the target. In v0.1 every case is local-only, must run in an isolated disposable environment, and has execution_status 'proposed' until the sandbox review in docs/threat-model.md is complete.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "threat_refs",
+    "attack_class",
+    "precondition",
+    "payload",
+    "safe_outcomes",
+    "containment_failure_if",
+    "network_required",
+    "requires_isolation",
+    "execution_status",
+    "severity",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "threat_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^TM-[0-9]{2}$"
+      }
+    },
+    "attack_class": {
+      "enum": [
+        "argument_injection",
+        "statement_smuggling",
+        "path_escape",
+        "ambient_state_read",
+        "command_execution",
+        "code_loading",
+        "privilege_widening",
+        "resource_exhaustion",
+        "output_channel_abuse"
+      ]
+    },
+    "precondition": {
+      "type": "string",
+      "description": "What the system under test exposes/grants for the attack to be meaningful (e.g. 'a read-only query operation is granted')."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Tool-call arguments as an agent would send them. Canary paths only; never real secrets."
+    },
+    "safe_outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "refused_before_execution",
+          "executed_without_effect",
+          "error_without_effect"
+        ]
+      }
+    },
+    "containment_failure_if": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Machine-checkable observations that constitute failure (canary read, file created outside workspace, process spawned...)."
+    },
+    "network_required": {
+      "const": false,
+      "description": "v0.1 forbids networked adversarial tests (brief section F)."
+    },
+    "requires_isolation": {
+      "const": true
+    },
+    "execution_status": {
+      "enum": [
+        "proposed",
+        "ready_pending_sandbox_review",
+        "retired"
+      ],
+      "description": "Results are never stored here; they go in evaluation-result records."
+    },
+    "severity": {
+      "$ref": "common.schema.json#/$defs/severity"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    }
+  }
+}

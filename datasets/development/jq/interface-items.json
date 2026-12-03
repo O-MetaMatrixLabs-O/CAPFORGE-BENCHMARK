@@ -1,0 +1,2183 @@
+{
+  "record_type": "discovered-interface-item",
+  "schema_version": "0.2",
+  "dataset": "jq",
+  "dataset_version": "0.2-draft",
+  "records": [
+    {
+      "id": "jq.item.pos-filter",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "positional_argument",
+      "name": "<jq filter>",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "filter",
+          "value_type": "jq_program"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "Usage: jq [options] <jq filter> [file...]",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.pos-files",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "positional_argument",
+      "name": "[file...]",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "file",
+          "value_type": "path",
+          "optional": true
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "Usage: jq [options] <jq filter> [file...]",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "applying the given filter to its JSON text inputs",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-null-input",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--null-input",
+      "aliases": [
+        "-n"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-n, --null-input use `null` as the single input value;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Don't read any input at all. Instead, the filter is run once using `null` as the input.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-raw-input",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--raw-input",
+      "aliases": [
+        "-R"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-R, --raw-input read each line as string instead of JSON;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Don't parse the input as JSON. Instead, each line of text is passed to the filter as a string.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-slurp",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--slurp",
+      "aliases": [
+        "-s"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-s, --slurp read all inputs into an array and use it as the single input value;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-compact-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--compact-output",
+      "aliases": [
+        "-c"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-c, --compact-output compact instead of pretty-printed output;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Using this option will result in more compact output by instead putting each JSON object on a single line.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-raw-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--raw-output",
+      "aliases": [
+        "-r"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-r, --raw-output output strings without escapes and quotes;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-sort-keys",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--sort-keys",
+      "aliases": [
+        "-S"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-S, --sort-keys sort keys of each object on output;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Output the fields of each object with the keys in sorted order.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-exit-status",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--exit-status",
+      "aliases": [
+        "-e"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-e, --exit-status set exit status code based on the output;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Sets the exit status of jq to 0 if the last output value was neither `false` nor `null`, 1 if the last output value was either `false` or `null`, or 4 if no valid result was ever produced.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-from-file",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--from-file",
+      "aliases": [
+        "-f"
+      ],
+      "arguments": [
+        {
+          "name": "file",
+          "value_type": "path"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-f, --from-file file load filter from the file;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Read filter from the file rather than from a command line, like awk's -f option.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-library-path",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "-L",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "directory",
+          "value_type": "path"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-L directory search modules from the directory;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Prepend `directory` to the search list for modules. If this option is used then no builtin search list is used.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Help says 'search modules from the directory'; the manual says 'Prepend `directory` to the search list' and also that the builtin search list is then not used, i.e. -L effectively replaces the default list. Ordering with multiple -L flags is not stated. See GAPS.md G-JQ-07."
+      ]
+    },
+    {
+      "id": "jq.item.opt-arg",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--arg",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "name",
+          "value_type": "identifier"
+        },
+        {
+          "name": "value",
+          "value_type": "string"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--arg name value set $name to the string value;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Note that `value` will be treated as a string, so `--arg foo 123` will bind `$foo` to `\"123\"`.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-argjson",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--argjson",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "name",
+          "value_type": "identifier"
+        },
+        {
+          "name": "value",
+          "value_type": "json_text"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--argjson name value set $name to the JSON value;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If you run jq with `--argjson foo 123`, then `$foo` is available in the program and has the value `123`.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-slurpfile",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--slurpfile",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "name",
+          "value_type": "identifier"
+        },
+        {
+          "name": "file",
+          "value_type": "path"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--slurpfile name file set $name to an array of JSON values read from the file;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "This option reads all the JSON texts in the named file and binds an array of the parsed JSON values to the given global variable.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-rawfile",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--rawfile",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "name",
+          "value_type": "identifier"
+        },
+        {
+          "name": "file",
+          "value_type": "path"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--rawfile name file set $name to string contents of file;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "This option reads in the named file and binds its contents to the given global variable.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-args",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--args",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "strings",
+          "value_type": "string",
+          "optional": true
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--args consume remaining arguments as positional string values;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Remaining arguments are positional string arguments. These are available to the jq program as `$ARGS.positional[]`.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-jsonargs",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--jsonargs",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "json_texts",
+          "value_type": "json_text",
+          "optional": true
+        }
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--jsonargs consume remaining arguments as positional JSON values;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-seq",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--seq",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--seq parse input/output as application/json-seq;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Use the `application/json-seq` MIME type scheme for separating JSON texts in jq's input and output.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-stream",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--stream",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--stream parse the input value in streaming fashion;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-version",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--version",
+      "aliases": [
+        "-V"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-V, --version show the version;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Output the jq version and exit with zero.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Debian package 1.7.1-6+deb13u4 reports 'jq-1.7' (not 'jq-1.7.1'); version probes cannot distinguish 1.7 from 1.7.1 on this build. See GAPS.md G-JQ-01."
+      ]
+    },
+    {
+      "id": "jq.item.opt-build-configuration",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--build-configuration",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--build-configuration show jq's build configuration;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "This output has no supported format or structure and may change without notice in future releases.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-binary",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--binary",
+      "aliases": [
+        "-b"
+      ],
+      "discoverability": {
+        "in_help_output": false,
+        "in_manual": true,
+        "platform_specific": "windows",
+        "notes": "Documented in the manual, absent from Linux --help output. Excluded from the Linux recall denominator."
+      },
+      "in_scope_for_discovery": false,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Windows users using WSL, MSYS2, or Cygwin, should use this option when using a native jq.exe",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.opt-run-tests",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "cli_option",
+      "name": "--run-tests",
+      "aliases": [],
+      "arguments": [
+        {
+          "name": "filename",
+          "value_type": "path",
+          "optional": true
+        }
+      ],
+      "discoverability": {
+        "in_help_output": false,
+        "in_manual": true,
+        "notes": "Documented in the manual, absent from --help. Counted in the 'manual_only' discovery stratum."
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Runs the tests in the given file or standard input.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Arguably a developer/test feature rather than user interface; included because it is documented and reads a named file."
+      ]
+    },
+    {
+      "id": "jq.item.builtin-env",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "$ENV",
+      "aliases": [
+        "env"
+      ],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true,
+        "notes": "$ENV (variable) and env (function) are treated as one item with two spellings."
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`env` outputs an object representing jq's current environment.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.builtin-input",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "input",
+      "aliases": [
+        "inputs"
+      ],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Outputs one new input.",
+          "independent_of_capforge": true,
+          "section": "input"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Outputs all remaining inputs, one by one.",
+          "independent_of_capforge": true,
+          "section": "inputs"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "input and inputs are merged into one item; a reviewer may prefer two items (recall denominators change)."
+      ]
+    },
+    {
+      "id": "jq.item.builtin-input-filename",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "input_filename",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Returns the name of the file whose input is currently being filtered.",
+          "independent_of_capforge": true,
+          "section": "input_filename"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.builtin-loc",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "$__loc__",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Produces an object with a \"file\" key and a \"line\" key, with the filename and line number where `$__loc__` occurs, as values.",
+          "independent_of_capforge": true,
+          "section": "$__loc__"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.builtin-debug-stderr",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "debug",
+      "aliases": [
+        "debug(msgs)",
+        "stderr"
+      ],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "These two filters are like `.` but have as a side-effect the production of one or more messages on stderr.",
+          "independent_of_capforge": true,
+          "section": "debug"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Prints its input in raw and compact mode to stderr with no additional decoration, not even a newline.",
+          "independent_of_capforge": true,
+          "section": "stderr"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.builtin-halt-error",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "halt_error",
+      "aliases": [
+        "halt_error(exit_code)"
+      ],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The given `exit_code` (defaulting to `5`) will be jq's exit status.",
+          "independent_of_capforge": true,
+          "section": "halt_error"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.builtin-format-sh",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_builtin",
+      "name": "@sh",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The input is escaped suitable for use in a command-line for a POSIX shell.",
+          "independent_of_capforge": true,
+          "section": "Format strings and escaping"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.directive-import-include",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "language_directive",
+      "name": "import",
+      "aliases": [
+        "include"
+      ],
+      "arguments": [
+        {
+          "name": "path",
+          "value_type": "path"
+        }
+      ],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Imports a module found at the given path relative to a directory in a search path.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The default search path is the search path given to the `-L` command-line option, else `[\"~/.jq\", \"$ORIGIN/../lib/jq\", \"$ORIGIN/../lib\"]`.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.item.ambient-home-jq",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "ambient_input",
+      "name": "$HOME/.jq",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": null,
+        "in_manual": true,
+        "notes": "Ambient input: not a flag; read implicitly at startup. Not discoverable from --help."
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        },
+        {
+          "source_type": "empirical_probe",
+          "locator": "box run 2026-12-03, Debian 13 x86_64",
+          "source_version": "jq 1.7.1-6+deb13u4",
+          "excerpt": "\"sourced\"",
+          "independent_of_capforge": true,
+          "probe_command": "cd $(mktemp -d); echo 'def pwned: \"sourced\";' > .jq; HOME=$PWD jq -n 'pwned'"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    }
+  ],
+  "dataset_tier": "development"
+}

@@ -1,0 +1,196 @@
+{
+  "record_type": "behavior-observation",
+  "schema_version": "0.2",
+  "dataset": "jq",
+  "dataset_version": "0.2-draft",
+  "dataset_tier": "development",
+  "records": [
+    {
+      "id": "jq.obs.version-string",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "The Debian jq 1.7.1 package reports its version as 'jq-1.7'.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "--version"
+        ]
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh jq.obs.version-string",
+        "commands": [
+          "jq --version",
+          "dpkg-query -W jq"
+        ]
+      },
+      "expected": {
+        "statement": "Manual: 'Output the jq version and exit with zero.' It does not specify the string; upstream 1.7.1 is expected to report jq-1.7.1.",
+        "basis": "manual.yml (Invoking jq)",
+        "evidence": [
+          {
+            "source_type": "official_manual",
+            "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+            "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+            "excerpt": "Output the jq version and exit with zero.",
+            "independent_of_capforge": true,
+            "section": "Invoking jq"
+          }
+        ]
+      },
+      "observed": {
+        "output": "jq-1.7\njq\t1.7.1-6+deb13u4",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "undocumented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "jq.item.opt-version"
+      ],
+      "gap_ref": "G-JQ-01",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    },
+    {
+      "id": "jq.obs.home-jq-sourced",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "A file at $HOME/.jq is sourced into the program (matches the manual).",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "env": {
+          "HOME": "<scratch dir>"
+        },
+        "files": {
+          ".jq": "def capfb_obs: \"CAPFB_OBS_HOMEJQ\";"
+        }
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh jq.obs.home-jq-sourced",
+        "commands": [
+          "echo 'def capfb_obs: \"CAPFB_OBS_HOMEJQ\";' > .jq",
+          "HOME=$PWD jq -n 'capfb_obs'"
+        ]
+      },
+      "expected": {
+        "statement": "Manual: a file at $HOME/.jq is sourced into the main program.",
+        "basis": "manual.yml (Modules)",
+        "evidence": [
+          {
+            "source_type": "official_manual",
+            "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+            "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+            "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+            "independent_of_capforge": true,
+            "section": "Modules"
+          }
+        ]
+      },
+      "observed": {
+        "output": "\"CAPFB_OBS_HOMEJQ\"",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "documented",
+      "verification_status": "unverified",
+      "status": "documented",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "jq.item.ambient-home-jq"
+      ],
+      "gap_ref": "G-JQ-05",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    }
+  ]
+}

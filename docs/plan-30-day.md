@@ -3,6 +3,12 @@
 Starts when this research-design PR is approved. Each week ends with a reviewable PR; nothing is merged
 without review. Dates are relative (D1 = approval day).
 
+> **r1 changes:** week 1 now starts with recruiting (one independent reviewer and a separate adjudicator,
+> Q2a/Q2b) and the holdout decisions (Q5a/Q5b). Library pinning and the v0.2 schema bump are done.
+> Week 2 labeling uses the contextual model and `docs/reviewer-protocol.md`. Without a secondary labeler,
+> safety-critical records cannot reach `approved`, so the week-4 freeze may slip. That outcome is
+> acceptable; freezing unreviewed labels is not.
+
 ## Week 1 (D1–D7): decisions and foundations
 - Resolve blocking open questions Q1–Q5 (license, labelers/adjudicator, thresholds owner, effect taxonomy and
   worst-case convention, holdout custodian).
@@ -13,6 +19,8 @@ without review. Dates are relative (D1 = approval day).
 
 ## Week 2 (D8–D14): labels
 - Human L1/L2 blind labeling of all curated jq/sqlite records; compute agreement (κ); adjudicate.
+  (r1: primary/secondary/adjudicator per reviewer-protocol; blind packet generator; add contexts to the 44
+  mechanically migrated permission records; independently reproduce or retire the 9 observations.)
 - Curate the remaining file-effect sqlite dot-commands (`.archive`, `.clone`, `.restore`, `.recover`, `-zip`,
   `-append`, `-deserialize`, `-A`) and resolve G-SQ-02/03/04 with upstream-source citations.
 - Holdout custodian begins holdout item authoring and unseen-target selection (outside this repo).

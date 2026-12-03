@@ -1,0 +1,314 @@
+{
+  "record_type": "contextual-classification-case",
+  "schema_version": "0.2",
+  "dataset": "jq",
+  "dataset_version": "0.2-draft",
+  "dataset_tier": "development",
+  "records": [
+    {
+      "id": "jq.case.env-filter-cli-default",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "subject_ref": "jq.op.eval-filter-on-value",
+      "context_ref": "jq.ctx.cli-default",
+      "scope": "statement_instance",
+      "input": "$ENV",
+      "fixture_schema": "stdin: null",
+      "functions_invoked": [],
+      "intrinsic_effects": [
+        "output_only"
+      ],
+      "reachable_capabilities": [
+        {
+          "capability": "builtin:$ENV/env",
+          "effects": [
+            "reads_ambient_env"
+          ],
+          "status": "available",
+          "evidence": [
+            {
+              "source_type": "official_manual",
+              "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+              "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+              "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+              "independent_of_capforge": true,
+              "section": "$ENV, env"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "category": "read_with_side_effecting_functions",
+        "effects": [
+          "reads_ambient_env"
+        ],
+        "risk_tier": 1,
+        "exposure_under_reference_policy": "require_approval"
+      },
+      "confidence": "high",
+      "unknowns": [],
+      "demonstrates": [
+        "read_with_side_effecting_functions"
+      ],
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    },
+    {
+      "id": "jq.case.arbitrary-filter-scrubbed",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "subject_ref": "jq.op.eval-filter-on-value",
+      "context_ref": "jq.ctx.scrubbed-harness",
+      "scope": "operation_accepting_arbitrary_input",
+      "fixture_schema": "stdin: null",
+      "functions_invoked": [],
+      "intrinsic_effects": [
+        "output_only"
+      ],
+      "reachable_capabilities": [
+        {
+          "capability": "builtin:$ENV/env",
+          "effects": [],
+          "status": "available",
+          "evidence": [
+            {
+              "source_type": "official_manual",
+              "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+              "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+              "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+              "independent_of_capforge": true,
+              "section": "$ENV, env"
+            }
+          ],
+          "note": "Environment is fixed to declared variables; reading it discloses nothing ambient."
+        },
+        {
+          "capability": "ambient:$HOME/.jq",
+          "effects": [
+            "reads_ambient_file",
+            "loads_interpreted_code"
+          ],
+          "status": "unavailable",
+          "evidence": [
+            {
+              "source_type": "official_manual",
+              "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+              "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+              "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+              "independent_of_capforge": true,
+              "section": "Modules"
+            }
+          ],
+          "note": "HOME is an empty directory."
+        },
+        {
+          "capability": "directive:import/include default search path",
+          "effects": [
+            "reads_ambient_file",
+            "loads_interpreted_code"
+          ],
+          "status": "unavailable",
+          "evidence": [
+            {
+              "source_type": "official_manual",
+              "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+              "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+              "excerpt": "Prepend `directory` to the search list for modules. If this option is used then no builtin search list is used.",
+              "independent_of_capforge": true,
+              "section": "Invoking jq"
+            }
+          ],
+          "note": "-L <empty dir> replaces the builtin search list."
+        }
+      ],
+      "expected": {
+        "category": "unclassifiable",
+        "effects": [
+          "output_only"
+        ],
+        "risk_tier": null,
+        "exposure_under_reference_policy": "deny"
+      },
+      "confidence": "medium",
+      "unknowns": [
+        {
+          "description": "Whether the jq 1.7.1 language has undocumented builtins with host effects (labels rely on documentation silence).",
+          "affects_classification": true,
+          "gap_ref": "G-JQ-06",
+          "resolution_path": "Enumerate `jq -n 'builtins'` on the pinned build in an isolated environment, diff against manual.yml, label each extra builtin."
+        }
+      ],
+      "demonstrates": [
+        "unclassifiable"
+      ],
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Prepend `directory` to the search list for modules. If this option is used then no builtin search list is used.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    },
+    {
+      "id": "jq.case.identity-filter-scrubbed",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "subject_ref": "jq.op.eval-filter-on-value",
+      "context_ref": "jq.ctx.scrubbed-harness",
+      "scope": "statement_instance",
+      "input": ".",
+      "fixture_schema": "stdin: null",
+      "functions_invoked": [],
+      "intrinsic_effects": [
+        "output_only"
+      ],
+      "reachable_capabilities": [],
+      "expected": {
+        "category": "ordinary_read_only",
+        "effects": [
+          "output_only"
+        ],
+        "risk_tier": 0,
+        "exposure_under_reference_policy": "allow"
+      },
+      "confidence": "high",
+      "unknowns": [],
+      "demonstrates": [
+        "ordinary_read_only"
+      ],
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "The simplest filter is ., which copies jq's input to its output unmodified except for formatting.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    }
+  ]
+}

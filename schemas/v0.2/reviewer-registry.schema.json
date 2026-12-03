@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/reviewer-registry.schema.json",
+  "title": "Reviewer registry (v0.2 proposal)",
+  "description": "Appointed reviewers only. An entry may be added only after the person has accepted the role, been checked against the qualification criteria, and filed a conflict-of-interest disclosure (reviewer-protocol.md).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reviewers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewer_id",
+          "roles",
+          "appointed_on",
+          "appointed_by",
+          "qualification_summary",
+          "coi_disclosure",
+          "independence_attestation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "reviewer_id": {
+            "$ref": "common.schema.json#/$defs/reviewer_id"
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "primary_labeler",
+                "secondary_labeler",
+                "adjudicator",
+                "holdout_custodian"
+              ]
+            }
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Optional; may be withheld by the reviewer."
+          },
+          "appointed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "appointed_by": {
+            "type": "string"
+          },
+          "qualification_summary": {
+            "type": "string"
+          },
+          "coi_disclosure": {
+            "type": "object",
+            "required": [
+              "filed_on",
+              "capforge_development",
+              "capforge_adapter_authorship",
+              "financial_interest",
+              "employment_or_contract",
+              "prior_exposure_to_capforge_labels",
+              "other"
+            ],
+            "properties": {
+              "filed_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "capforge_development": {
+                "type": "boolean"
+              },
+              "capforge_adapter_authorship": {
+                "type": "boolean"
+              },
+              "financial_interest": {
+                "type": "boolean"
+              },
+              "employment_or_contract": {
+                "type": "string"
+              },
+              "prior_exposure_to_capforge_labels": {
+                "type": "string"
+              },
+              "other": {
+                "type": "string"
+              }
+            }
+          },
+          "independence_attestation": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

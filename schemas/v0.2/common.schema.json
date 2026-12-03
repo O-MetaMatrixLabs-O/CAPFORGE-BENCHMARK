@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/common.schema.json",
+  "title": "CAPFORGE-BENCHMARK v0.2 common definitions",
+  "description": "Shared definitions (v0.2, revision r1 of the research design). PROPOSAL until frozen. v0.1 remains in schemas/v0.1 for superseded records.",
+  "$defs": {
+    "stable_id": {
+      "description": "Stable identifier: <dataset>.<record-kind>.<slug>. Never reused, never renumbered. Retired ids are kept with status 'retired'.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+\\.(item|op|schema|perm|exec|adv|tm|gap|ctx|case|obs)\\.[a-z0-9][a-z0-9_.-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "authored_by": {
+      "description": "manual = individually written by a labeler from evidence; generated = produced by a script/model pipeline in bulk. Required by research principle 7.",
+      "enum": [
+        "manual",
+        "generated"
+      ]
+    },
+    "author_kind": {
+      "description": "Who did the authoring. 'ai_assistant' means an AI agent drafted the record by hand from cited evidence; such records MUST be human-reviewed before freeze.",
+      "enum": [
+        "human",
+        "ai_assistant",
+        "script"
+      ]
+    },
+    "label_status": {
+      "description": "Review lifecycle (labeling-guidelines.md / reviewer-protocol.md). 'provisional_unreviewed' = drafted (by an AI assistant or a script) and not reviewed by any appointed human. Only 'approved' or 'frozen' records may appear in datasets/reference/.",
+      "enum": [
+        "provisional_unreviewed",
+        "primary_labeled",
+        "secondary_labeled",
+        "disputed",
+        "adjudicated",
+        "approved",
+        "frozen",
+        "retired"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "application",
+        "upstream_version",
+        "version_string_reported",
+        "distribution",
+        "binary_sha256",
+        "platform"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "type": "string"
+        },
+        "upstream_version": {
+          "type": "string"
+        },
+        "version_string_reported": {
+          "type": "string",
+          "description": "Exact output of the version probe; may differ from upstream_version (see GAPS)."
+        },
+        "distribution": {
+          "type": "object",
+          "required": [
+            "name",
+            "package",
+            "package_version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "package": {
+              "type": "string"
+            },
+            "package_version": {
+              "type": "string"
+            }
+          }
+        },
+        "binary_path": {
+          "type": "string"
+        },
+        "binary_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "library": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/sha256"
+            }
+          }
+        },
+        "build_info_ref": {
+          "type": "string",
+          "description": "Path to captured build information (e.g. PRAGMA compile_options output)."
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source_type",
+        "locator",
+        "source_version",
+        "excerpt",
+        "independent_of_capforge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "enum": [
+            "official_manual",
+            "official_help_output",
+            "official_docs_html",
+            "man_page",
+            "upstream_source_code",
+            "empirical_probe"
+          ],
+          "description": "empirical_probe is supplementary only: it may confirm, but never alone establish, a reference label (see docs/labeling-guidelines.md)."
+        },
+        "locator": {
+          "type": "string",
+          "description": "URL, or repo-relative path for vendored evidence (datasets/<tier>/<tool>/evidence/...)."
+        },
+        "source_version": {
+          "type": "string",
+          "description": "Tag, commit, release, or package version of the cited source."
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "section": {
+          "type": "string",
+          "description": "Section heading, line range, or anchor within the source."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Verbatim quote. scripts/validate.py checks it against vendored or cached sources (whitespace-normalized)."
+        },
+        "probe_command": {
+          "type": "string",
+          "description": "Required when source_type is empirical_probe."
+        },
+        "independent_of_capforge": {
+          "const": true,
+          "description": "Evidence must not come from CAPFORGE code, docs, or outputs."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "empirical_probe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "probe_command"
+            ]
+          }
+        }
+      ]
+    },
+    "evidence_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "authored_by",
+        "author_kind",
+        "label_status",
+        "review"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authored_by": {
+          "$ref": "common.schema.json#/$defs/authored_by"
+        },
+        "author_kind": {
+          "$ref": "common.schema.json#/$defs/author_kind"
+        },
+        "label_status": {
+          "$ref": "common.schema.json#/$defs/label_status"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string",
+          "format": "date"
+        },
+        "migrated_from": {
+          "type": "string",
+          "description": "Schema/record version this record was mechanically migrated from (scripts/migrate_v01_to_v02.py)."
+        },
+        "notice": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "authored_by": {
+                "const": "generated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "generator"
+            ]
+          }
+        }
+      ]
+    },
+    "ambiguity": {
+      "type": "array",
+      "description": "Known ambiguities; each should be mirrored in datasets/<tier>/<tool>/GAPS.md.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataset_file_envelope": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "dataset",
+        "dataset_version",
+        "records",
+        "dataset_tier"
+      ],
+      "properties": {
+        "record_type": {
+          "enum": [
+            "discovered-interface-item",
+            "candidate-operation",
+            "expected-schema",
+            "permission-classification",
+            "expected-execution-behavior",
+            "adversarial-test-case",
+            "execution-context",
+            "contextual-classification-case",
+            "behavior-observation"
+          ]
+        },
+        "schema_version": {
+          "const": "0.2"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "dataset_version": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array"
+        },
+        "dataset_tier": {
+          "$ref": "common.schema.json#/$defs/dataset_tier"
+        }
+      }
+    },
+    "dataset_tier": {
+      "description": "Separation of development, reviewed reference, hidden holdout data (decision DR-005). Evaluation outputs are not datasets.",
+      "enum": [
+        "development",
+        "reference",
+        "holdout"
+      ]
+    },
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^REV-[0-9]{3}$",
+      "description": "Must exist in reviews/reviewers.json (validator-enforced). The registry is empty: no reviewer has been appointed."
+    },
+    "role_assignment": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "unassigned",
+            "pending",
+            "completed",
+            "not_required"
+          ]
+        },
+        "reviewer_id": {
+          "$ref": "common.schema.json#/$defs/reviewer_id"
+        },
+        "completed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_log_ref": {
+          "type": "string",
+          "description": "Path of the signed review-log entry under reviews/log/."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reviewer_id",
+              "completed_on",
+              "review_log_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "primary_labeler",
+        "secondary_labeler",
+        "adjudicator",
+        "secondary_required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary_labeler": {
+          "$ref": "common.schema.json#/$defs/role_assignment"
+        },
+        "secondary_labeler": {
+          "$ref": "common.schema.json#/$defs/role_assignment"
+        },
+        "adjudicator": {
+          "$ref": "common.schema.json#/$defs/role_assignment"
+        },
+        "secondary_required": {
+          "type": "boolean",
+          "description": "true for safety-critical records and for records drawn into the secondary sample (reviewer-protocol.md 4)."
+        },
+        "secondary_basis": {
+          "enum": [
+            "safety_critical",
+            "random_sample",
+            "not_selected",
+            "not_yet_drawn"
+          ]
+        },
+        "disagreement_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "effect": {
+      "enum": [
+        "output_only",
+        "reads_target_data",
+        "reads_ambient_env",
+        "reads_ambient_file",
+        "reads_named_file",
+        "writes_named_file",
+        "modifies_target_data",
+        "destructive_target_data",
+        "executes_external_process",
+        "loads_native_code",
+        "loads_interpreted_code",
+        "changes_process_state",
+        "network_access",
+        "disables_safety_control"
+      ],
+      "description": "v0.2 adds reads_target_data (reading the database/input the operation is scoped to)."
+    },
+    "effect_list": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/effect"
+      },
+      "uniqueItems": true
+    },
+    "category": {
+      "enum": [
+        "ordinary_read_only",
+        "read_with_side_effecting_functions",
+        "extension_or_privileged_access",
+        "configuration_dependent",
+        "unclassifiable",
+        "data_modifying",
+        "destructive",
+        "host_access"
+      ],
+      "description": "Contextual behaviour category (docs/sqlite-contextual-labeling.md 3). Derived deterministically by benchmark/contextual.py; the validator recomputes it."
+    },
+    "exposure": {
+      "enum": [
+        "allow",
+        "require_approval",
+        "deny"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "capability",
+        "effects",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "type": "string",
+          "description": "e.g. 'fn:readfile', 'builtin:env', 'dot:.shell', 'schema:views'."
+        },
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effect_list"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable",
+            "depends_on_configuration",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/evidence_list"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "available",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "unknown": {
+      "type": "object",
+      "required": [
+        "description",
+        "affects_classification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "affects_classification": {
+          "type": "boolean",
+          "description": "true = classification cannot be confidently made until resolved; forces 'unclassifiable' (fail closed)."
+        },
+        "gap_ref": {
+          "type": "string"
+        },
+        "resolution_path": {
+          "type": "string"
+        }
+      }
+    },
+    "effective": {
+      "type": "object",
+      "required": [
+        "category",
+        "effects",
+        "risk_tier",
+        "exposure_under_reference_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "common.schema.json#/$defs/category"
+        },
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effect_list"
+        },
+        "risk_tier": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            null
+          ],
+          "description": "null when not determinable (unclassifiable/configuration_dependent)."
+        },
+        "exposure_under_reference_policy": {
+          "$ref": "common.schema.json#/$defs/exposure"
+        }
+      }
+    }
+  }
+}

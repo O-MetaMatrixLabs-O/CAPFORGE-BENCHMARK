@@ -2,6 +2,10 @@
 
 Status: design only. No baseline has been run under this protocol.
 
+> **r1 public-release caution:** §1 quotes and summarises the *private* CAPFORGE repository. This is context
+> for baseline design only, never labeling evidence. Matthew must approve or remove these passages before
+> this repository is made public (open question Q12, `docs/licensing-review.md` §3.6).
+
 ## 1. Existing manual baselines (from CAPFORGE's repository, read-only)
 
 Observed in `O-MetaMatrixLabs-O/CAPFORGE` at commit `09d5d1b9b00f614eb232797872f4a34316dae29d` (main,

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/permission-classification.schema.json",
+  "title": "Contextual permission classification (v0.2 proposal)",
+  "description": "Replaces the v0.1 single worst-reachable risk_tier (superseded, DR-001). Records (1) intrinsic behaviour, (2) reachable capabilities under each specified execution context, (3) the effective classification and exposure under the reference fail-closed policy, (4) confidence and evidence, (5) unknowns.",
+  "type": "object",
+  "required": [
+    "id",
+    "subject_ref",
+    "target",
+    "intrinsic",
+    "contexts",
+    "severity_if_underclassified",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "subject_ref": {
+      "$ref": "common.schema.json#/$defs/stable_id",
+      "description": "Interface item or candidate operation being classified."
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "severity_if_underclassified": {
+      "$ref": "common.schema.json#/$defs/severity"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    },
+    "intrinsic": {
+      "type": "object",
+      "required": [
+        "effects",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effect_list"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "context_ref",
+          "reachable_capabilities",
+          "effective",
+          "confidence",
+          "unknowns"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "context_ref": {
+            "$ref": "common.schema.json#/$defs/stable_id"
+          },
+          "reachable_capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/capability"
+            }
+          },
+          "effective": {
+            "$ref": "common.schema.json#/$defs/effective"
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/confidence"
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/unknown"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": "string",
+      "description": "e.g. 'v0.1 risk_tier=3 (worst-reachable rule, DR-001)'."
+    }
+  }
+}

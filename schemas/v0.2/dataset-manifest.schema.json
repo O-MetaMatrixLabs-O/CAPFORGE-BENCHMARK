@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/dataset-manifest.schema.json",
+  "title": "Dataset manifest (v0.2 proposal)",
+  "type": "object",
+  "required": [
+    "dataset",
+    "dataset_version",
+    "schema_version",
+    "status",
+    "frozen",
+    "target",
+    "files",
+    "evidence_sources",
+    "dataset_tier",
+    "provisional_notice"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "type": "string"
+    },
+    "dataset_version": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.2"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "frozen",
+        "retired"
+      ]
+    },
+    "frozen": {
+      "type": "boolean"
+    },
+    "freeze": {
+      "type": "object",
+      "description": "Filled only at freeze time (docs/reproducibility.md 4).",
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "holdout_commitment_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "locator",
+          "source_version",
+          "sha256",
+          "vendored",
+          "license"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "vendored": {
+            "type": "boolean"
+          },
+          "cache_path": {
+            "type": "string",
+            "description": "Path inside evidence-cache/ after scripts/fetch_evidence.sh, or within the archive."
+          },
+          "note": {
+            "type": "string"
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "id",
+              "basis"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "SPDX-like id, e.g. CC-BY-3.0, MIT, LicenseRef-public-domain."
+              },
+              "basis": {
+                "type": "string",
+                "description": "Where the license statement was read (URL + version)."
+              },
+              "attribution": {
+                "type": "string"
+              },
+              "redistribution_note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "dataset_tier": {
+      "$ref": "common.schema.json#/$defs/dataset_tier"
+    },
+    "provisional_notice": {
+      "type": "string"
+    },
+    "superseded_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "schema_version",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "frozen": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "freeze"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataset_tier": {
+            "const": "reference"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "approved",
+              "frozen"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

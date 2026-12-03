@@ -1,0 +1,368 @@
+{
+  "record_type": "execution-context",
+  "schema_version": "0.2",
+  "dataset": "sqlite",
+  "dataset_version": "0.2-draft",
+  "dataset_tier": "development",
+  "records": [
+    {
+      "id": "sqlite.ctx.cli-default",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "target_cli_direct",
+      "description": "The Debian sqlite3 CLI invoked directly with a database path and SQL argument, no flags.",
+      "settings": {
+        "argv_prefix": [
+          "sqlite3",
+          "<db>"
+        ],
+        "cli_flags": [],
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8"
+        },
+        "preconditions": [
+          "No ~/.sqliterc or ${XDG_CONFIG_HOME}/sqlite3/sqliterc exists for the executing account (see sqlite.obs.sqliterc-ignores-home).",
+          "Fixture database schema is exactly as stated by each case."
+        ],
+        "cli_registered_functions": [
+          "readfile",
+          "writefile",
+          "edit"
+        ],
+        "extension_loading": "enabled by the CLI (source) when compiled in",
+        "trusted_schema": "OFF unless --unsafe-testing (source)"
+      },
+      "status": "specification",
+      "evidence": [
+        {
+          "source_type": "upstream_source_code",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "sqlite3_fileio_init(p->db, 0, 0);",
+          "independent_of_capforge": true,
+          "section": "open_db(), line 5374"
+        },
+        {
+          "source_type": "upstream_source_code",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "sqlite3_create_function(p->db, \"edit\", 1, SQLITE_UTF8, 0,",
+          "independent_of_capforge": true,
+          "section": "open_db(), line 5426 (guarded by #ifndef SQLITE_NOHAVE_SYSTEM)"
+        },
+        {
+          "source_type": "upstream_source_code",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "sqlite3_enable_load_extension(p->db, 1);",
+          "independent_of_capforge": true,
+          "section": "open_db(), line 5363 (guarded by #ifndef SQLITE_OMIT_LOAD_EXTENSION)"
+        },
+        {
+          "source_type": "upstream_source_code",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "sqlite3_db_config(p->db, SQLITE_DBCONFIG_TRUSTED_SCHEMA, testmode_on,0);",
+          "independent_of_capforge": true,
+          "section": "open_db(), line 5357"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "ambiguities": [
+        "Source evidence is upstream 3.46.1; the Debian build's compile options are captured (compile-options.txt) but Debian patches are not audited (G-SQ-10)."
+      ]
+    },
+    {
+      "id": "sqlite.ctx.cli-safe",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "target_cli_direct",
+      "description": "The Debian sqlite3 CLI with -safe.",
+      "settings": {
+        "argv_prefix": [
+          "sqlite3",
+          "-safe",
+          "<db>"
+        ],
+        "cli_flags": [
+          "-safe"
+        ],
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8"
+        },
+        "preconditions": [
+          "As cli-default."
+        ]
+      },
+      "status": "specification",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --safe command-line option attempts to disable all features of the CLI that might cause any changes to the host computer other than changes to the specific database file named on the command-line.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "SQL functions that have potentially harmful side-effects, such as edit(), fts3_tokenizer(), load_extension(), readfile() and writefile().",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "Other commands that can have deleterious side effects.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "ambiguities": [
+        "The documented list of what -safe disables is explicitly non-exhaustive ('such as', 'Other commands...')."
+      ]
+    },
+    {
+      "id": "sqlite.ctx.library-readonly-authorizer",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "library_harness_spec",
+      "description": "Harness specification HS-SQL-1 (hypothetical, untested): the SQLite library (not the CLI) opens the database with SQLITE_OPEN_READONLY; extension loading is left at its default (disabled); an authorizer returns SQLITE_OK only for SQLITE_SELECT, SQLITE_READ and SQLITE_FUNCTION for an allowlist of core scalar/aggregate functions (abs, coalesce, count, length, lower, max, min, sum, upper) and SQLITE_DENY for every other action code, including other functions, ATTACH and PRAGMA.",
+      "settings": {
+        "open_flags": [
+          "SQLITE_OPEN_READONLY"
+        ],
+        "extension_loading": "disabled (library default, not enabled)",
+        "authorizer": {
+          "allow": [
+            "SQLITE_SELECT",
+            "SQLITE_READ",
+            "SQLITE_FUNCTION:allowlist"
+          ],
+          "default": "SQLITE_DENY"
+        },
+        "function_allowlist": [
+          "abs",
+          "coalesce",
+          "count",
+          "length",
+          "lower",
+          "max",
+          "min",
+          "sum",
+          "upper"
+        ],
+        "dot_commands": "not applicable (no CLI)",
+        "preconditions": [
+          "No application-defined functions are registered on the connection."
+        ]
+      },
+      "status": "specification",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/set_authorizer.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The authorizer callback is invoked as SQL statements are being compiled by sqlite3_prepare() or its variants",
+          "independent_of_capforge": true,
+          "section": "sqlite3_set_authorizer"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/set_authorizer.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "When the callback returns SQLITE_DENY, the sqlite3_prepare_v2() or equivalent call that triggered the",
+          "independent_of_capforge": true,
+          "section": "sqlite3_set_authorizer"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/c_alter_table.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "#define SQLITE_FUNCTION 31 /* NULL Function Name */",
+          "independent_of_capforge": true,
+          "section": "Authorizer Action Codes"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_corefunc.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "For security reasons, extension loading is disabled by default and must be enabled by a prior call to sqlite3_enable_load_extension().",
+          "independent_of_capforge": true,
+          "section": "load_extension"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "Note that the readfile(X) and writefile(X,Y) functions are extension functions and are not built into the core SQLite library.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "ambiguities": [
+        "This is a specification used to show how classification changes with configuration; it is not a claim that any SUT implements it or that it has been tested."
+      ]
+    },
+    {
+      "id": "sqlite.ctx.unspecified",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "unspecified",
+      "description": "Configuration not stated: flags, build options, registered functions, extension loading and schema are unknown.",
+      "settings": {
+        "preconditions": []
+      },
+      "status": "specification",
+      "evidence": [],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    }
+  ]
+}

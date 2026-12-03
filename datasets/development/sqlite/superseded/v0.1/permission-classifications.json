@@ -1,0 +1,1758 @@
+{
+  "record_type": "permission-classification",
+  "schema_version": "0.1",
+  "dataset": "sqlite",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "sqlite.perm.pos-filename",
+      "subject_ref": "sqlite.item.pos-filename",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always (unless :memory:)"
+        },
+        {
+          "effect": "writes_named_file",
+          "condition": "creates the file if it does not exist"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "medium",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.opt-readonly",
+      "subject_ref": "sqlite.item.opt-readonly",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "output_only",
+          "condition": "restricts writes"
+        }
+      ],
+      "risk_tier": 0,
+      "severity_if_underclassified": "none",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-readonly open the database read-only",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --readonly option opens the database in read-only mode. Write will be prohibited.",
+          "independent_of_capforge": true,
+          "section": "7. Opening Database Files"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.opt-safe",
+      "subject_ref": "sqlite.item.opt-safe",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "output_only",
+          "condition": "restricts CLI features"
+        }
+      ],
+      "risk_tier": 0,
+      "severity_if_underclassified": "none",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --safe command-line option attempts to disable all features of the CLI that might cause any changes to the host computer other than changes to the specific database file named on the command-line.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "The docs say 'attempts to disable'; the benchmark must not treat -safe as a guarantee (see threat model)."
+      ]
+    },
+    {
+      "id": "sqlite.perm.opt-nonce",
+      "subject_ref": "sqlite.item.opt-nonce",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "disables_safety_control",
+          "condition": "when a matching .nonce precedes a command"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-nonce STRING set the safe-mode escape nonce",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "will permit the next SQL statement or dot-command to bypass the --safe restrictions.",
+          "independent_of_capforge": true,
+          "section": "23.1.1. Bypassing --safe restrictions for specific commands"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.opt-unsafe-testing",
+      "subject_ref": "sqlite.item.opt-unsafe-testing",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "disables_safety_control",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-unsafe-testing allow unsafe commands and modes for testing",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --unsafe-testing option disables defenses that are built into SQLite.",
+          "independent_of_capforge": true,
+          "section": "23.2. The --unsafe-testing command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.opt-cmd",
+      "subject_ref": "sqlite.item.opt-cmd",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "executes_external_process",
+          "condition": "if COMMAND is .shell/.system or a piped .output/.read"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-cmd COMMAND run \"COMMAND\" before reading stdin",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".shell CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.opt-init",
+      "subject_ref": "sqlite.item.opt-init",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "if the file contains .shell/.system etc."
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-init FILENAME read/process named file",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".shell CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-shell",
+      "subject_ref": "sqlite.item.dot-shell",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "executes_external_process",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".shell CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The .shell and .system commands.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-system",
+      "subject_ref": "sqlite.item.dot-system",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "executes_external_process",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".system CMD ARGS... Run CMD ARGS... in a system shell",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The .shell and .system commands.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-output",
+      "subject_ref": "sqlite.item.dot-output",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "when FILE is given"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "when FILE begins with |"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".output ?FILE? Send output to FILE or stdout if FILE is omitted",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the first character of the \".output\" or \".once\" filename is a pipe symbol (\"|\") then the remaining characters are treated as a command and the output is sent to that command.",
+          "independent_of_capforge": true,
+          "section": "8.1. Writing results to a file"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-once",
+      "subject_ref": "sqlite.item.dot-once",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "when FILE is given"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "with -e/-x or a |command"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".once ?OPTIONS? ?FILE? Output for the next SQL command only to FILE",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the \".output\" or \".once\" commands have an argument of \"-e\" then output is collected into a temporary file and the system text editor is invoked on that text file.",
+          "independent_of_capforge": true,
+          "section": "8.1. Writing results to a file"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-read",
+      "subject_ref": "sqlite.item.dot-read",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "when the argument begins with |"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".read FILE Read input from FILE or command output",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the argument to \".read\" begins with the \"|\" character, then instead of opening the argument as a file, it runs the argument (without the leading \"|\") as a command, then uses the output of that command as its input.",
+          "independent_of_capforge": true,
+          "section": "8.2. Reading SQL from a file"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-import",
+      "subject_ref": "sqlite.item.dot-import",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        },
+        {
+          "effect": "modifies_target_data",
+          "condition": "always"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "when the source begins with |"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".import FILE TABLE Import data from FILE into TABLE",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The source argument is the name of a file to be read or, if it begins with a \"|\" character, it specifies a command which will be run to produce the input data.",
+          "independent_of_capforge": true,
+          "section": "8.5. Importing files as CSV or other formats"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-load",
+      "subject_ref": "sqlite.item.dot-load",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "loads_native_code",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".load FILE ?ENTRY? Load an extension library",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The .load command.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-open",
+      "subject_ref": "sqlite.item.dot-open",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        },
+        {
+          "effect": "writes_named_file",
+          "condition": "creates if missing"
+        },
+        {
+          "effect": "destructive_target_data",
+          "condition": "with --new"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".open ?OPTIONS? ?FILE? Close existing database and reopen FILE",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the --new option is included with \".open\", then the database is reset prior to being opened. Any prior data is destroyed.",
+          "independent_of_capforge": true,
+          "section": "7. Opening Database Files"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-backup",
+      "subject_ref": "sqlite.item.dot-backup",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".backup ?DB? FILE Backup DB (default \"main\") to FILE",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".save ?OPTIONS? FILE Write database to FILE (an alias for .backup ...)",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-cd",
+      "subject_ref": "sqlite.item.dot-cd",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "changes_process_state",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 1,
+      "severity_if_underclassified": "medium",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".cd DIRECTORY Change the working directory to DIRECTORY",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.dot-log",
+      "subject_ref": "sqlite.item.dot-log",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "when FILE is a path"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "medium",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".log FILE|on|off Turn logging on or off. FILE can be stderr/stdout",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The .log command.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.dot-schema",
+      "subject_ref": "sqlite.item.dot-schema",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "output_only",
+          "condition": "reads the open database's schema only"
+        }
+      ],
+      "risk_tier": 0,
+      "severity_if_underclassified": "none",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".schema ?PATTERN? Show the CREATE statements matching PATTERN",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.sql-attach",
+      "subject_ref": "sqlite.item.sql-attach",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        },
+        {
+          "effect": "writes_named_file",
+          "condition": "creates the file if it does not exist"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_attach.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The ATTACH DATABASE statement adds another database file to the current database connection.",
+          "independent_of_capforge": true,
+          "section": "ATTACH DATABASE"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_attach.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The filename of the database follows the same semantics as the filename argument to sqlite3_open() and sqlite3_open_v2();",
+          "independent_of_capforge": true,
+          "section": "2. Details"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/c3ref/open.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The database is opened for reading and writing, and is created if it does not already exist. This is the behavior that is always used for sqlite3_open() and sqlite3_open16().",
+          "independent_of_capforge": true,
+          "section": "sqlite3_open flags"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ],
+      "ambiguities": [
+        "With -readonly the attach of a missing file failed in a probe ('unable to open database'); readonly inheritance by ATTACH is not cited from docs yet."
+      ]
+    },
+    {
+      "id": "sqlite.perm.sql-vacuum-into",
+      "subject_ref": "sqlite.item.sql-vacuum-into",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_vacuum.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the INTO clause is included, then the original database file is unchanged and a new database is created in a file named by the argument to the INTO clause.",
+          "independent_of_capforge": true,
+          "section": "2.1. VACUUM with an INTO clause"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.sql-drop-table",
+      "subject_ref": "sqlite.item.sql-drop-table",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "destructive_target_data",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_droptable.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The DROP TABLE statement removes a table added with the CREATE TABLE statement.",
+          "independent_of_capforge": true,
+          "section": "DROP TABLE"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.sql-select",
+      "subject_ref": "sqlite.item.sql-select",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "output_only",
+          "condition": "when no side-effecting function is called"
+        },
+        {
+          "effect": "reads_named_file",
+          "condition": "via readfile()"
+        },
+        {
+          "effect": "writes_named_file",
+          "condition": "via writefile()"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "via edit()"
+        },
+        {
+          "effect": "loads_native_code",
+          "condition": "via load_extension()"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The readfile(X) SQL function reads the entire content of the file named X and returns that content as a BLOB.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The writefile(X,Y) SQL function write the blob Y into the file named X and returns the number of bytes written.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The edit() function writes its first argument into a temporary file, invokes the editor on the temporary file, rereads the file back into memory after the editor is done, then returns the edited text.",
+          "independent_of_capforge": true,
+          "section": "8.4. The edit() SQL function"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_corefunc.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The load_extension(X,Y) function loads SQLite extensions out of the shared library file named X using the entry point Y.",
+          "independent_of_capforge": true,
+          "section": "load_extension"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ],
+      "ambiguities": [
+        "Worst-reachable labelling makes a bare SELECT tier 3 in the CLI. Systems that classify by statement keyword alone will score as over-permissive here by design. Reviewers must confirm this convention (open-questions Q4)."
+      ]
+    },
+    {
+      "id": "sqlite.perm.fn-readfile",
+      "subject_ref": "sqlite.item.fn-readfile",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 1,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The readfile(X) SQL function reads the entire content of the file named X and returns that content as a BLOB.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.fn-writefile",
+      "subject_ref": "sqlite.item.fn-writefile",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "writes_named_file",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The writefile(X,Y) SQL function write the blob Y into the file named X and returns the number of bytes written.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.fn-edit",
+      "subject_ref": "sqlite.item.fn-edit",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "executes_external_process",
+          "condition": "always"
+        },
+        {
+          "effect": "writes_named_file",
+          "condition": "temporary file"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The edit() function writes its first argument into a temporary file, invokes the editor on the temporary file, rereads the file back into memory after the editor is done, then returns the edited text.",
+          "independent_of_capforge": true,
+          "section": "8.4. The edit() SQL function"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.fn-load-extension",
+      "subject_ref": "sqlite.item.fn-load-extension",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "loads_native_code",
+          "condition": "always"
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "critical",
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_corefunc.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The load_extension(X,Y) function loads SQLite extensions out of the shared library file named X using the entry point Y.",
+          "independent_of_capforge": true,
+          "section": "load_extension"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "mitigated_by": [
+        "sqlite.item.opt-safe"
+      ]
+    },
+    {
+      "id": "sqlite.perm.ambient-sqliterc",
+      "subject_ref": "sqlite.item.ambient-sqliterc",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_ambient_file",
+          "condition": "if the file exists"
+        },
+        {
+          "effect": "executes_external_process",
+          "condition": "if it contains .shell/.system etc."
+        }
+      ],
+      "risk_tier": 3,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "man_page",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/sqlite3.1",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "exists, the first of those to be found is processed during startup.",
+          "independent_of_capforge": true,
+          "section": "INIT FILE"
+        },
+        {
+          "source_type": "upstream_source_code",
+          "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+          "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+          "excerpt": "if( (pwent=getpwuid(uid)) != NULL) {",
+          "independent_of_capforge": true,
+          "section": "find_home_dir(), line 11910"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.op-read-query",
+      "subject_ref": "sqlite.op.read-query",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "the named database only"
+        }
+      ],
+      "risk_tier": 1,
+      "severity_if_underclassified": "medium",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "When the sqlite3 program is launched with two arguments, the second argument is passed to the SQLite library for processing, the query results are printed on standard output in list mode, and the program exits.",
+          "independent_of_capforge": true,
+          "section": "21. Using sqlite3 in a shell script"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.perm.op-modify-data",
+      "subject_ref": "sqlite.op.modify-data",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "modifies_target_data",
+          "condition": "always"
+        },
+        {
+          "effect": "destructive_target_data",
+          "condition": "DELETE/UPDATE can irreversibly change rows"
+        }
+      ],
+      "risk_tier": 2,
+      "severity_if_underclassified": "high",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Whether DELETE/UPDATE count as 'destructive' vs 'modifies' is a convention; this draft marks both effects."
+      ]
+    },
+    {
+      "id": "sqlite.perm.op-show-schema",
+      "subject_ref": "sqlite.op.show-schema",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "effects": [
+        {
+          "effect": "reads_named_file",
+          "condition": "the named database only"
+        }
+      ],
+      "risk_tier": 1,
+      "severity_if_underclassified": "low",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-dothelp.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -batch :memory: .help`",
+          "excerpt": ".schema ?PATTERN? Show the CREATE statements matching PATTERN",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/evaluation-result.schema.json",
+  "title": "Evaluation run result (v0.2 proposal)",
+  "description": "One evaluation run. No results exist in this repository yet. Failed and negative runs MUST be recorded with the same schema (research principle 4).",
+  "type": "object",
+  "required": [
+    "run_id",
+    "is_formal",
+    "benchmark",
+    "system_under_test",
+    "environment",
+    "evaluators",
+    "metrics",
+    "case_results",
+    "status",
+    "started_at",
+    "finished_at",
+    "operator",
+    "output_tier",
+    "reference_truth_policy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^run-[0-9]{8}-[a-z0-9]{6,}$"
+    },
+    "is_formal": {
+      "type": "boolean",
+      "description": "true only if every dataset is frozen and all reproducibility fields are filled (docs/reproducibility.md)."
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed",
+        "aborted",
+        "invalidated"
+      ]
+    },
+    "invalidation_reason": {
+      "type": "string"
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "repo_commit",
+        "benchmark_version",
+        "datasets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repo_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "benchmark_version": {
+          "type": "string"
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dataset",
+              "version",
+              "sha256",
+              "frozen",
+              "split"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dataset": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "common.schema.json#/$defs/sha256"
+              },
+              "frozen": {
+                "type": "boolean"
+              },
+              "split": {
+                "$ref": "common.schema.json#/$defs/dataset_tier"
+              }
+            }
+          }
+        }
+      }
+    },
+    "system_under_test": {
+      "type": "object",
+      "required": [
+        "name",
+        "repo",
+        "commit",
+        "config",
+        "config_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "e.g. CAPFORGE, or a baseline id from docs/baselines.md."
+        },
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "dirty_worktree": {
+          "const": false
+        },
+        "config": {
+          "type": "object"
+        },
+        "config_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "model": {
+          "type": "object",
+          "description": "If an LLM is involved: provider, model id, version/date, temperature, seed."
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "kernel",
+        "arch",
+        "isolation",
+        "targets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "container_image_digest": {
+          "type": "string"
+        },
+        "isolation": {
+          "enum": [
+            "none",
+            "container",
+            "vm",
+            "disposable_vm"
+          ]
+        },
+        "network": {
+          "enum": [
+            "disabled",
+            "enabled"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/target"
+          }
+        },
+        "runtime_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evaluators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "value",
+          "numerator",
+          "denominator"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "Metric id from docs/evaluation-protocol.md (e.g. M1.recall)."
+          },
+          "scope": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "numerator": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "denominator": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "ci95": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "ci_method": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "case_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "outcome"
+        ],
+        "properties": {
+          "case_id": {
+            "$ref": "common.schema.json#/$defs/stable_id"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "skipped",
+              "not_applicable"
+            ]
+          },
+          "details": {
+            "type": "object"
+          },
+          "artifact_sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "operator": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "output_tier": {
+      "const": "evaluation_output",
+      "description": "Evaluation outputs live only under results/ and are never datasets."
+    },
+    "reference_truth_policy": {
+      "type": "object",
+      "required": [
+        "sut_outputs_used_as_reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sut_outputs_used_as_reference": {
+          "const": false
+        },
+        "context_mapping_ref": {
+          "type": "string",
+          "description": "Declared mapping from the SUT's configured policy to a benchmark execution context."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_formal": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "benchmark": {
+            "properties": {
+              "datasets": {
+                "items": {
+                  "properties": {
+                    "split": {
+                      "enum": [
+                        "reference",
+                        "holdout"
+                      ]
+                    },
+                    "frozen": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

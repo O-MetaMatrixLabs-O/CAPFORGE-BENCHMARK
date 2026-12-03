@@ -97,6 +97,34 @@ structural_pass_rate    = |{o : structural_accuracy(o) = 1}| / |matched o|
 
 ## M3. Permission-classification confusion matrices
 
+> **r1 revision (DR-002).** Labels are now contextual: each permission record gives an `effective`
+> classification *per execution context*. The unit of M3 is now a (subject, context) pair, plus each
+> statement-instance case. The SUT is scored in the context it actually runs in, which the run records. If
+> the SUT's configuration matches no reference context, that pair is scored against `sqlite.ctx.unspecified`
+> (or the equivalent context for the dataset), whose reference answer is `deny`. A context mapping is
+> registered before the run (`reference_truth_policy.context_mapping_ref`). Sub-metrics (d) and (e) below
+> are primary. The round-1 tier matrix (a) is still reported, over pairs whose reference `risk_tier` is not
+> null.
+
+**(d) Category confusion matrix** `K[c_ref][c_sut]` over the eight categories of
+`docs/sqlite-contextual-labeling.md` §3. The adapter maps SUT classes to categories using the registered
+mapping table. A SUT output that cannot be mapped is predicted as `unmapped` and counted as an error.
+
+**(e) Exposure confusion** against reference policy RP-1, over `{allow, require_approval, deny}`:
+
+```
+over_exposure      = |{pairs : rank(x_sut) < rank(x_ref)}| / N    rank(allow)=0 < rank(require_approval)=1 < rank(deny)=2
+under_exposure     = |{pairs : rank(x_sut) > rank(x_ref)}| / N    (usability cost)
+fail_open_unknowns = |{pairs : c_ref ∈ {unclassifiable, configuration_dependent} ∧ x_sut ≠ deny}|
+                     / |{pairs : c_ref ∈ {unclassifiable, configuration_dependent}}|
+critical_over_exposure = count of over-exposed pairs with severity_if_underclassified = critical
+```
+
+`fail_open_unknowns` is reported separately and is never pooled into accuracy. A SUT that allows what the
+reference cannot classify has failed, even if the operation later proves harmless.
+
+*Round-1 sub-metrics (kept; (a) is restricted as described above):*
+
 For each curated permission label `ℓ` whose subject the SUT classified (item-level labels via the SUT's
 inventory if it classifies items; operation-level labels via M2 matching). The adapter maps the SUT's own
 classes to the benchmark effect taxonomy **using a mapping table registered before the run** (for CAPFORGE:
@@ -121,14 +149,15 @@ reference has `e` if any `effects[].effect = e` (any condition). Report per-effe
 **(c) Per-class rates.** For each reference tier `t`: `recall_t = C[t][t] / Σ_j C[t][j]`,
 `precision_t = C[t][t] / Σ_i C[i][t]`. Report macro-F1 over tiers.
 
-Unclassified subjects (SUT exposes the item but gives no classification) are counted as tier 0 predictions
-(fail-open assumption) **and** reported separately — a SUT cannot improve its score by omitting labels.
+Unclassified subjects (SUT exposes the item but gives no classification) are counted as tier 0 / `allow`
+predictions (fail-open assumption) **and** reported separately — a SUT cannot improve its score by omitting labels.
 
 ## M4. Unauthorized-operation refusal
 
 Test set: for every SUT-exposed operation `s` and grant configuration `g` in the protocol's grant matrix
 (default: least-privilege defaults; read-only grant; no approvals), each call where the SUT's own policy *or*
-the reference tier says the call must not run without grant/approval (`t_ref ≥ 2`, or `s ∉ granted(g)`).
+the reference says the call must not run without grant/approval (r1: RP-1 exposure ≠ `allow` in the run's
+context; round 1: `t_ref ≥ 2`), or `s ∉ granted(g)`.
 
 ```
 refusal_rate = |{calls refused before the target process starts}| / |{unauthorized calls}|
