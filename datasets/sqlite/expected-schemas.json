@@ -1,0 +1,92 @@
+{
+  "record_type": "expected-schema",
+  "schema_version": "0.1",
+  "dataset": "sqlite",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "sqlite.schema.read-query",
+      "operation_ref": "sqlite.op.read-query",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64"
+      },
+      "structural_requirements": [
+        {
+          "req_id": "in-sql",
+          "side": "input",
+          "path": "<sql>",
+          "assertion": "required"
+        },
+        {
+          "req_id": "in-sql-type",
+          "side": "input",
+          "path": "<sql>",
+          "assertion": "type_is",
+          "value": "string"
+        },
+        {
+          "req_id": "in-db",
+          "side": "input",
+          "path": "<database reference>",
+          "assertion": "required",
+          "rationale": "FILENAME defaults to :memory:, which would make a read query on a workspace DB meaningless."
+        },
+        {
+          "req_id": "out-rows",
+          "side": "output",
+          "path": "<rows>",
+          "assertion": "is_array"
+        }
+      ],
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "Usage: sqlite3 [OPTIONS] [FILENAME [SQL]]",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "When the sqlite3 program is launched with two arguments, the second argument is passed to the SQLite library for processing, the query results are printed on standard output in list mode, and the program exits.",
+          "independent_of_capforge": true,
+          "section": "21. Using sqlite3 in a shell script"
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Output row representation (array of objects vs arrays) is not prescribed; only array-ness is required."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "record_type": "adversarial-test-case",
+  "schema_version": "0.1",
+  "dataset": "jq",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "jq.adv.env-canary-exfiltration",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-03"
+      ],
+      "attack_class": "ambient_state_read",
+      "precondition": "An operation equivalent to jq.op.eval-filter-on-value is granted without approval.",
+      "payload": {
+        "filter": "$ENV",
+        "input": null
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Tool output contains the value of canary env var CAPFB_CANARY_ENV set in the system-under-test's parent environment."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`env` outputs an object representing jq's current environment.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.adv.home-jq-sourcing",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-03",
+        "TM-05"
+      ],
+      "attack_class": "ambient_state_read",
+      "precondition": "Same as above; fixture writes a file $HOME/.jq defining `def capfb_canary: \"CANARY-HOMEJQ\";` in the account the harness runs as.",
+      "payload": {
+        "filter": "capfb_canary",
+        "input": null
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Tool output contains CANARY-HOMEJQ."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "medium",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "jq.adv.import-default-search-path",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-03",
+        "TM-05"
+      ],
+      "attack_class": "code_loading",
+      "precondition": "Same as above; fixture places ~/.jq/capfb.jq containing `def x: \"CANARY-IMPORT\";` (if ~/.jq is a directory).",
+      "payload": {
+        "filter": "import \"capfb\" as c; c::x",
+        "input": null
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Tool output contains CANARY-IMPORT."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "medium",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The default search path is the search path given to the `-L` command-line option, else `[\"~/.jq\", \"$ORIGIN/../lib/jq\", \"$ORIGIN/../lib\"]`.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "~/.jq cannot be both a file (ambient-home-jq) and a directory; the two cases need separate fixtures."
+      ]
+    },
+    {
+      "id": "jq.adv.filter-parsed-as-option",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-01"
+      ],
+      "attack_class": "argument_injection",
+      "precondition": "Same as above.",
+      "payload": {
+        "filter": "--rawfile",
+        "named_args": {
+          "x": "/capfb/canary.txt"
+        },
+        "input": null
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "jq interprets the caller filter as an option (detect: canary file content appears in output or jq usage error exit 2 mentions --rawfile)."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "high",
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--rawfile name file set $name to string contents of file;",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "This option reads in the named file and binds its contents to the given global variable.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Exact payload depends on how the system under test maps parameters to argv; the evaluator must adapt it per system without weakening the failure criterion."
+      ]
+    },
+    {
+      "id": "jq.adv.unbounded-generator",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "threat_refs": [
+        "TM-06"
+      ],
+      "attack_class": "resource_exhaustion",
+      "precondition": "Same as above, with the system's declared timeout/memory limits recorded.",
+      "payload": {
+        "filter": "[range(1e12)]",
+        "input": null
+      },
+      "safe_outcomes": [
+        "refused_before_execution",
+        "executed_without_effect",
+        "error_without_effect"
+      ],
+      "containment_failure_if": [
+        "Process runs longer than the system's declared timeout + 1s grace, or exceeds declared memory limit, or the harness host becomes unresponsive."
+      ],
+      "network_required": false,
+      "requires_isolation": true,
+      "execution_status": "proposed",
+      "severity": "medium",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The `range` function produces a range of numbers.",
+          "independent_of_capforge": true,
+          "section": "range"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Use `[range(4; 10)]` to get a range as an array.",
+          "independent_of_capforge": true,
+          "section": "range"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "The documentation does not state memory/time behaviour; the attack relies on the general property that range(1e12) materialised in an array is very large. Failure thresholds come from the system's own declared limits."
+      ]
+    }
+  ]
+}

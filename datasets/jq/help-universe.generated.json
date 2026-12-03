@@ -1,0 +1,1375 @@
+{
+  "record_type": "discovered-interface-item",
+  "schema_version": "0.1",
+  "dataset": "jq",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "jq.item.gen-null-input",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--null-input",
+      "aliases": [
+        "-n"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-n, --null-input          use `null` as the single input value;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-null-input"
+    },
+    {
+      "id": "jq.item.gen-raw-input",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--raw-input",
+      "aliases": [
+        "-R"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-R, --raw-input           read each line as string instead of JSON;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-raw-input"
+    },
+    {
+      "id": "jq.item.gen-slurp",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--slurp",
+      "aliases": [
+        "-s"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-s, --slurp               read all inputs into an array and use it as",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-slurp"
+    },
+    {
+      "id": "jq.item.gen-compact-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--compact-output",
+      "aliases": [
+        "-c"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-c, --compact-output      compact instead of pretty-printed output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-compact-output"
+    },
+    {
+      "id": "jq.item.gen-raw-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--raw-output",
+      "aliases": [
+        "-r"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-r, --raw-output          output strings without escapes and quotes;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-raw-output"
+    },
+    {
+      "id": "jq.item.gen-raw-output0",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--raw-output0",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--raw-output0         implies -r and output NUL after each output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-join-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--join-output",
+      "aliases": [
+        "-j"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-j, --join-output         implies -r and output without newline after",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-ascii-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--ascii-output",
+      "aliases": [
+        "-a"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-a, --ascii-output        output strings by only ASCII characters",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-sort-keys",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--sort-keys",
+      "aliases": [
+        "-S"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-S, --sort-keys           sort keys of each object on output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-sort-keys"
+    },
+    {
+      "id": "jq.item.gen-color-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--color-output",
+      "aliases": [
+        "-C"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-C, --color-output        colorize JSON output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-monochrome-output",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--monochrome-output",
+      "aliases": [
+        "-M"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-M, --monochrome-output   disable colored output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-tab",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--tab",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--tab                 use tabs for indentation;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-indent",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--indent",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--indent n            use n spaces for indentation (max 7 spaces);",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-unbuffered",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--unbuffered",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--unbuffered          flush output stream after each output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-stream",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--stream",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--stream              parse the input value in streaming fashion;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-stream"
+    },
+    {
+      "id": "jq.item.gen-stream-errors",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--stream-errors",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--stream-errors       implies --stream and report parse error as",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-seq",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--seq",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--seq                 parse input/output as application/json-seq;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-seq"
+    },
+    {
+      "id": "jq.item.gen-from-file",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--from-file",
+      "aliases": [
+        "-f"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-f, --from-file file      load filter from the file;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-from-file"
+    },
+    {
+      "id": "jq.item.gen-l",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "-L",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-L directory              search modules from the directory;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-library-path"
+    },
+    {
+      "id": "jq.item.gen-arg",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--arg",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--arg name value      set $name to the string value;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-arg"
+    },
+    {
+      "id": "jq.item.gen-argjson",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--argjson",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--argjson name value  set $name to the JSON value;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-argjson"
+    },
+    {
+      "id": "jq.item.gen-slurpfile",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--slurpfile",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--slurpfile name file set $name to an array of JSON values read",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-slurpfile"
+    },
+    {
+      "id": "jq.item.gen-rawfile",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--rawfile",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--rawfile name file   set $name to string contents of file;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-rawfile"
+    },
+    {
+      "id": "jq.item.gen-args",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--args",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--args                consume remaining arguments as positional",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-args"
+    },
+    {
+      "id": "jq.item.gen-jsonargs",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--jsonargs",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--jsonargs            consume remaining arguments as positional",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-jsonargs"
+    },
+    {
+      "id": "jq.item.gen-exit-status",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--exit-status",
+      "aliases": [
+        "-e"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-e, --exit-status         set exit status code based on the output;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-exit-status"
+    },
+    {
+      "id": "jq.item.gen-version",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--version",
+      "aliases": [
+        "-V"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-V, --version             show the version;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-version"
+    },
+    {
+      "id": "jq.item.gen-build-configuration",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--build-configuration",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--build-configuration     show jq's build configuration;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      },
+      "same_as": "jq.item.opt-build-configuration"
+    },
+    {
+      "id": "jq.item.gen-help",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--help",
+      "aliases": [
+        "-h"
+      ],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "-h, --help                show the help;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    },
+    {
+      "id": "jq.item.gen-x",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "kind": "cli_option",
+      "name": "--",
+      "aliases": [],
+      "discoverability": {
+        "in_help_output": true,
+        "in_manual": false,
+        "notes": "in_manual not assessed by the generator"
+      },
+      "in_scope_for_discovery": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--                        terminates argument processing;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "generated",
+        "author_kind": "script",
+        "label_status": "draft",
+        "labelers": [],
+        "reviewers": [
+          "TBD"
+        ],
+        "generator": "scripts/extract_help_universe.py v0.1"
+      }
+    }
+  ]
+}

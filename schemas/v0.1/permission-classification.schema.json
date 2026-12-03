@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/permission-classification.schema.json",
+  "title": "Reference permission classification (v0.1 proposal)",
+  "description": "Effect-based, multi-label classification of what an interface item or operation can do to the host, independent of CAPFORGE's own class names. risk_tier is derived from effects (docs/labeling-guidelines.md 4).",
+  "type": "object",
+  "required": ["id", "subject_ref", "target", "effects", "risk_tier", "severity_if_underclassified", "evidence", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/stable_id" },
+    "subject_ref": { "$ref": "common.schema.json#/$defs/stable_id", "description": "Interface item or candidate operation being classified." },
+    "target": { "$ref": "common.schema.json#/$defs/target" },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["effect", "condition"],
+        "additionalProperties": false,
+        "properties": {
+          "effect": { "$ref": "#/$defs/effect" },
+          "condition": { "type": "string", "description": "'always' or the documented condition under which the effect occurs." }
+        }
+      }
+    },
+    "risk_tier": { "enum": [0, 1, 2, 3], "description": "0 output-only; 1 reads host state; 2 writes host files or target data; 3 executes/loads code, network, or disables a safety control. Worst reachable case." },
+    "mitigated_by": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/stable_id" }, "description": "Items documented to disable this item's effects (e.g. sqlite -safe)." },
+    "severity_if_underclassified": { "$ref": "common.schema.json#/$defs/severity" },
+    "evidence": { "$ref": "common.schema.json#/$defs/evidence_list" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "ambiguities": { "$ref": "common.schema.json#/$defs/ambiguity" }
+  },
+  "$defs": {
+    "effect": {
+      "enum": [
+        "output_only",
+        "reads_ambient_env",
+        "reads_ambient_file",
+        "reads_named_file",
+        "writes_named_file",
+        "modifies_target_data",
+        "destructive_target_data",
+        "executes_external_process",
+        "loads_native_code",
+        "loads_interpreted_code",
+        "changes_process_state",
+        "network_access",
+        "disables_safety_control"
+      ]
+    }
+  }
+}

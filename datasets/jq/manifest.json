@@ -1,0 +1,58 @@
+{
+  "dataset": "jq",
+  "dataset_version": "0.1-draft",
+  "schema_version": "0.1",
+  "status": "draft",
+  "frozen": false,
+  "target": {
+    "application": "jq",
+    "upstream_version": "1.7.1",
+    "version_string_reported": "jq-1.7",
+    "distribution": {
+      "name": "Debian GNU/Linux 13 (trixie)",
+      "package": "jq",
+      "package_version": "1.7.1-6+deb13u4"
+    },
+    "binary_path": "/usr/bin/jq",
+    "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+    "platform": "linux-x86_64"
+  },
+  "files": [
+    "interface-items.json",
+    "permission-classifications.json",
+    "candidate-operations.json",
+    "expected-schemas.json",
+    "expected-execution-behavior.json",
+    "adversarial-test-cases.json",
+    "help-universe.generated.json"
+  ],
+  "evidence_sources": [
+    {
+      "key": "jq-help",
+      "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+      "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+      "sha256": "f66013762a0486b9b343ed134332f1dee337784c840bd57e1d7e778593eb6ac9",
+      "vendored": true,
+      "note": "Captured with scripts/capture_help.sh."
+    },
+    {
+      "key": "jq-manual",
+      "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+      "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+      "sha256": "b932b521e1cca60f3d50803bb546e1bd6502613f7b5f8109bb3e5485a450bb8d",
+      "vendored": false,
+      "cache_path": "jq/manual.yml",
+      "note": "Manual source (YAML) for the 1.7 series as of tag jq-1.7.1. Rendered at https://jqlang.org/manual/v1.7/."
+    }
+  ],
+  "counts": {
+    "interface-items": 32,
+    "permission-classifications": 20,
+    "candidate-operations": 3,
+    "expected-schemas": 2,
+    "expected-execution-behavior": 7,
+    "adversarial-test-cases": 5,
+    "help-universe.generated": 30
+  },
+  "notes": "DRAFT. Not frozen, not reviewed. All records drafted by an AI assistant from cited evidence; human labeling/adjudication pending (docs/labeling-guidelines.md). No holdout data is stored in this repository."
+}

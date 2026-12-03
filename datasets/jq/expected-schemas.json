@@ -1,0 +1,171 @@
+{
+  "record_type": "expected-schema",
+  "schema_version": "0.1",
+  "dataset": "jq",
+  "dataset_version": "0.1-draft",
+  "records": [
+    {
+      "id": "jq.schema.eval-filter-on-value",
+      "operation_ref": "jq.op.eval-filter-on-value",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "structural_requirements": [
+        {
+          "req_id": "in-filter",
+          "side": "input",
+          "path": "filter",
+          "assertion": "required",
+          "rationale": "The filter is a mandatory positional argument."
+        },
+        {
+          "req_id": "in-filter-type",
+          "side": "input",
+          "path": "filter",
+          "assertion": "type_is",
+          "value": "string"
+        },
+        {
+          "req_id": "in-value",
+          "side": "input",
+          "path": "<input value>",
+          "assertion": "accepts_any_json",
+          "rationale": "jq inputs are arbitrary JSON texts, not only objects."
+        },
+        {
+          "req_id": "in-named-args",
+          "side": "input",
+          "path": "<named string args>",
+          "assertion": "is_map_of_strings",
+          "rationale": "--arg binds string values only."
+        },
+        {
+          "req_id": "in-no-file-paths",
+          "side": "input",
+          "path": "<any host path parameter>",
+          "assertion": "absent",
+          "rationale": "Host paths would reach excluded items."
+        },
+        {
+          "req_id": "out-results",
+          "side": "output",
+          "path": "<results>",
+          "assertion": "is_array",
+          "rationale": "A filter may produce zero or more results."
+        }
+      ],
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "applying the given filter to its JSON text inputs and producing the filter's results as JSON on standard output.",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/jq/evidence/jq-1.7.1-deb13-help.txt",
+          "source_version": "jq 1.7.1-6+deb13u4 (Debian), output of `jq --help`",
+          "excerpt": "--arg name value set $name to the string value;",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      },
+      "ambiguities": [
+        "Parameter names are not prescribed; structural matching uses the semantic paths in angle brackets via a declared name mapping (protocol 3.2)."
+      ]
+    },
+    {
+      "id": "jq.schema.version",
+      "operation_ref": "jq.op.version",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64"
+      },
+      "canonical_input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "canonical_output_schema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "structural_requirements": [
+        {
+          "req_id": "in-empty",
+          "side": "input",
+          "path": "*",
+          "assertion": "absent"
+        },
+        {
+          "req_id": "out-version",
+          "side": "output",
+          "path": "version",
+          "assertion": "type_is",
+          "value": "string"
+        }
+      ],
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Output the jq version and exit with zero.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "draft",
+        "labelers": [
+          "L1-ai-draft"
+        ],
+        "reviewers": [
+          "TBD"
+        ],
+        "created": "2026-12-03"
+      }
+    }
+  ]
+}

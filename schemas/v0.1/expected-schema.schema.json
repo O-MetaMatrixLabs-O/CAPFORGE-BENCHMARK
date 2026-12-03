@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.1/expected-schema.schema.json",
+  "title": "Expected input/output schema for a reference candidate operation (v0.1 proposal)",
+  "type": "object",
+  "required": ["id", "operation_ref", "target", "structural_requirements", "evidence", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/stable_id" },
+    "operation_ref": { "$ref": "common.schema.json#/$defs/stable_id" },
+    "target": { "$ref": "common.schema.json#/$defs/target" },
+    "canonical_input_schema": { "type": "object", "description": "Exact-match reference (JSON Schema), compared after canonicalization (docs/evaluation-protocol.md 3.1). Optional: omit when no single canonical form is defensible." },
+    "canonical_output_schema": { "type": "object" },
+    "structural_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Checkable properties used for structural accuracy (protocol 3.2).",
+      "items": {
+        "type": "object",
+        "required": ["req_id", "side", "path", "assertion"],
+        "additionalProperties": false,
+        "properties": {
+          "req_id": { "type": "string" },
+          "side": { "enum": ["input", "output"] },
+          "path": { "type": "string", "description": "Logical parameter path, e.g. 'filter' or 'named_args.*'." },
+          "assertion": { "enum": ["present", "required", "optional", "absent", "type_is", "accepts_any_json", "is_map_of_strings", "is_array"] },
+          "value": {},
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "evidence": { "$ref": "common.schema.json#/$defs/evidence_list" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "ambiguities": { "$ref": "common.schema.json#/$defs/ambiguity" }
+  }
+}
