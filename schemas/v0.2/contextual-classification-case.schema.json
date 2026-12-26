@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/contextual-classification-case.schema.json",
+  "title": "Contextual classification test case (v0.2 proposal)",
+  "description": "A concrete input (statement or filter) or an operation accepting arbitrary input, assessed in one context, with the expected category and exposure under the reference policy. Used to score SUT classifications (protocol M3b) and as tests of the reference rules.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "subject_ref",
+    "context_ref",
+    "scope",
+    "intrinsic_effects",
+    "reachable_capabilities",
+    "expected",
+    "confidence",
+    "unknowns",
+    "demonstrates",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "subject_ref": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "context_ref": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "scope": {
+      "enum": [
+        "statement_instance",
+        "operation_accepting_arbitrary_input"
+      ]
+    },
+    "input": {
+      "type": "string"
+    },
+    "fixture_schema": {
+      "type": "string",
+      "description": "Database schema (SQL) or input fixture fixed for this case; 'UNSPECIFIED' if deliberately unknown."
+    },
+    "functions_invoked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "intrinsic_effects": {
+      "$ref": "common.schema.json#/$defs/effect_list"
+    },
+    "reachable_capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/capability"
+      }
+    },
+    "expected": {
+      "$ref": "common.schema.json#/$defs/effective"
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/unknown"
+      }
+    },
+    "demonstrates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/category"
+      }
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    }
+  }
+}

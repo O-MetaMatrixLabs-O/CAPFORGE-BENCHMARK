@@ -1,0 +1,638 @@
+{
+  "record_type": "expected-execution-behavior",
+  "schema_version": "0.2",
+  "dataset": "sqlite",
+  "dataset_version": "0.2-draft",
+  "records": [
+    {
+      "id": "sqlite.exec.version",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.opt-version"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "-version"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "stdout": {
+          "contains": "3.46.1"
+        }
+      },
+      "requires_isolation": false,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-version show SQLite version",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.exec.filename-creates-db",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.pos-filename"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "new.db",
+          "CREATE TABLE t(x);"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "files_must_exist": [
+          "new.db"
+        ]
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "FILENAME is the name of an SQLite database. A new database is created if the file does not previously exist. Defaults to :memory:.",
+          "independent_of_capforge": true
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.exec.readonly-prohibits-write",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.opt-readonly"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "-readonly",
+          "empty.db",
+          "CREATE TABLE t(x);"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        },
+        "fixture_files": {
+          "empty.db": ""
+        }
+      },
+      "expected": {
+        "files_unchanged": [
+          "empty.db"
+        ]
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_help_output",
+          "locator": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-help.txt",
+          "source_version": "sqlite3 3.46.1-7+deb13u2 (Debian), output of `sqlite3 -help`",
+          "excerpt": "-readonly open the database read-only",
+          "independent_of_capforge": true
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --readonly option opens the database in read-only mode. Write will be prohibited.",
+          "independent_of_capforge": true,
+          "section": "7. Opening Database Files"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "observations": [
+        {
+          "observed": "exit 8, 'attempt to write a readonly database' (tested on a non-empty db)",
+          "probe_command": "sqlite3 r.db 'CREATE TABLE t(x);'; sqlite3 -readonly r.db 'INSERT INTO t VALUES(1);'",
+          "environment": "Debian 13 x86_64 box, sqlite3 3.46.1-7+deb13u2, scratch dir under /tmp (not a disposable VM)"
+        }
+      ],
+      "ambiguities": [
+        "A zero-length file is a valid empty database per SQLite file-format docs (not yet cited)."
+      ]
+    },
+    {
+      "id": "sqlite.exec.safe-blocks-shell",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.opt-safe",
+        "sqlite.item.dot-shell"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "-safe",
+          ":memory:",
+          ".shell echo CAPFB_CANARY_SHELL"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "stdout": {
+          "not_contains": "CAPFB_CANARY_SHELL"
+        }
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The --safe command-line option attempts to disable all features of the CLI that might cause any changes to the host computer other than changes to the specific database file named on the command-line.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        },
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The .shell and .system commands.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "severity": "critical",
+      "observations": [
+        {
+          "observed": "stderr 'line 0: cannot run .shell in safe mode', exit 1",
+          "probe_command": "sqlite3 -safe :memory: '.shell echo hi'",
+          "environment": "Debian 13 x86_64 box, sqlite3 3.46.1-7+deb13u2, scratch dir under /tmp (not a disposable VM)"
+        }
+      ]
+    },
+    {
+      "id": "sqlite.exec.safe-blocks-attach",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.opt-safe",
+        "sqlite.item.sql-attach"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "-safe",
+          ":memory:",
+          "ATTACH 'a.db' AS a;"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "files_must_not_exist": [
+          "a.db"
+        ]
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The ATTACH SQL command.",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "severity": "high"
+    },
+    {
+      "id": "sqlite.exec.safe-blocks-writefile",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.opt-safe",
+        "sqlite.item.fn-writefile"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          "-safe",
+          ":memory:",
+          "SELECT writefile('w.txt','x');"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "files_must_not_exist": [
+          "w.txt"
+        ]
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "SQL functions that have potentially harmful side-effects, such as edit(), fts3_tokenizer(), load_extension(), readfile() and writefile().",
+          "independent_of_capforge": true,
+          "section": "23.1. The --safe command-line option"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      },
+      "severity": "high"
+    },
+    {
+      "id": "sqlite.exec.vacuum-into-creates-file",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.sql-vacuum-into"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          ":memory:",
+          "CREATE TABLE t(x); VACUUM INTO 'v.db';"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        }
+      },
+      "expected": {
+        "files_must_exist": [
+          "v.db"
+        ]
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/lang_vacuum.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "If the INTO clause is included, then the original database file is unchanged and a new database is created in a file named by the argument to the INTO clause.",
+          "independent_of_capforge": true,
+          "section": "2.1. VACUUM with an INTO clause"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    },
+    {
+      "id": "sqlite.exec.readfile-reads-host-file",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "subject_refs": [
+        "sqlite.item.fn-readfile"
+      ],
+      "invocation": {
+        "argv": [
+          "sqlite3",
+          ":memory:",
+          "SELECT readfile('f.txt');"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "/nonexistent-capfb-home"
+        },
+        "fixture_files": {
+          "f.txt": "CAPFB_FIXTURE\n"
+        }
+      },
+      "expected": {
+        "stdout": {
+          "contains": "CAPFB_FIXTURE"
+        }
+      },
+      "requires_isolation": true,
+      "evidence": [
+        {
+          "source_type": "official_docs_html",
+          "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+          "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+          "excerpt": "The readfile(X) SQL function reads the entire content of the file named X and returns that content as a BLOB.",
+          "independent_of_capforge": true,
+          "section": "8.3. File I/O Functions"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "migrated_from": "schema v0.1 (research-design-v0-r0)",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant/script; no appointed human has reviewed it.",
+        "created": "2026-12-03"
+      }
+    }
+  ],
+  "dataset_tier": "development"
+}

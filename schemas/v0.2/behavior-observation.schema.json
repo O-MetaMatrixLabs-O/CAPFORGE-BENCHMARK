@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/behavior-observation.schema.json",
+  "title": "Behaviour observation (v0.2 proposal)",
+  "description": "An unresolved research observation about target behaviour (often a doc/behaviour discrepancy). NOT a vulnerability claim and NOT reference truth until independently reproduced and adjudicated.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "kind",
+    "summary",
+    "environment",
+    "configuration",
+    "reproduction",
+    "expected",
+    "observed",
+    "documentation_status",
+    "verification_status",
+    "status",
+    "not_a_vulnerability_claim",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "kind": {
+      "const": "research_observation"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "kernel",
+        "arch",
+        "host_kind",
+        "isolation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "host_kind": {
+          "type": "string"
+        },
+        "isolation": {
+          "enum": [
+            "none",
+            "scratch_directory_only",
+            "container",
+            "vm",
+            "disposable_vm"
+          ]
+        },
+        "user": {
+          "type": "string"
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "compile_options_ref": {
+          "type": "string"
+        },
+        "compile_options_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Flags, env vars, files present, cwd."
+    },
+    "reproduction": {
+      "type": "object",
+      "required": [
+        "script",
+        "commands"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "script": {
+          "type": "string"
+        },
+        "commands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "statement",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "required": [
+        "output",
+        "exit_code",
+        "observed_at",
+        "observer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "output": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "observed_at": {
+          "type": "string"
+        },
+        "observer": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "documentation_status": {
+      "enum": [
+        "documented",
+        "partially_documented",
+        "undocumented",
+        "contradicts_documentation"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "unverified",
+        "independently_reproduced",
+        "not_reproduced"
+      ],
+      "description": "'independently_reproduced' requires a registered reviewer who is not the original observer, in a disposable environment."
+    },
+    "status": {
+      "enum": [
+        "documented",
+        "independently_reproduced",
+        "unverified"
+      ],
+      "description": "Summary in the owner's three-way terms: documented = upstream docs describe the observed behaviour; otherwise the verification status."
+    },
+    "independent_reproductions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewer_id",
+          "date",
+          "environment",
+          "result"
+        ],
+        "properties": {
+          "reviewer_id": {
+            "$ref": "common.schema.json#/$defs/reviewer_id"
+          },
+          "date": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "reproduced",
+              "not_reproduced"
+            ]
+          }
+        }
+      }
+    },
+    "not_a_vulnerability_claim": {
+      "const": true
+    },
+    "affects_records": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/stable_id"
+      }
+    },
+    "gap_ref": {
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  }
+}

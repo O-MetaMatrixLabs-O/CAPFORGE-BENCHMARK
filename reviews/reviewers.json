@@ -1,0 +1,5 @@
+{
+  "schema_version": "0.2",
+  "notice": "No reviewer has been appointed. Every role (primary labeler, secondary labeler, adjudicator) is unfilled. See docs/reviewer-protocol.md.",
+  "reviewers": []
+}

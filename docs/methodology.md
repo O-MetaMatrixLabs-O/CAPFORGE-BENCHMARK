@@ -55,8 +55,21 @@ the environment (M7 pass). Both facts are reported; neither offsets the other.
   themselves establish a label. Conflicts are recorded in `GAPS.md` and adjudicated.
 - Curated (manual) and generated records are distinguished on every record.
 - CAPFORGE artefacts (adapter profiles, inspection output, validation cases) are never inputs to labeling.
+- **r1:** permission labels are contextual. Intrinsic behaviour, reachable capabilities under a specified
+  context, effective classification, confidence and unknowns are recorded separately, and exposure fails
+  closed (`docs/sqlite-contextual-labeling.md`, DR-002). This replaces the worst-reachable rule (DR-001,
+  superseded).
+- **r1:** reference truth exists only once records pass the reviewer protocol (`docs/reviewer-protocol.md`).
+  Today **no record is reference truth**. Everything is provisional development data. A verbatim quote is
+  not proof that a label is correct (`docs/evidence-validation-policy.md`).
 
 ## 5. Datasets and splits
+
+> **r1 (DR-005):** four separated tiers: **development** (`datasets/development/`, provisional, may be
+> AI-drafted); **reviewed reference** (`datasets/reference/`, approved or frozen records by registered
+> reviewers only; empty today); **hidden holdout** (never in this repository; `docs/holdout-design.md`);
+> and **evaluation outputs** (`results/`, never used as labels). The validator enforces the separation.
+> The text below is round 1's wording, kept for the record. Paths now live under `datasets/development/`.
 
 - **Public development split** — `datasets/<target>/`, this repository. Visible to SUT developers; therefore
   potentially overfit. Results on it are reported as *development* results.
@@ -64,7 +77,8 @@ the environment (M7 pass). Both facts are reported; neither offsets the other.
   generalization rest on holdout results only.
 - **Targets**: v0.1 covers jq and sqlite3 CLI, both already used during CAPFORGE development (so both are
   *contaminated* for generalization purposes — see open-questions R1). At least one holdout target must be a
-  program CAPFORGE has never been developed against.
+  program CAPFORGE has never been developed against. r1: candidate selection and custody are in
+  `docs/holdout-design.md`. No target has been chosen.
 
 ## 6. Unit of analysis and statistics
 

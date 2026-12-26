@@ -1,0 +1,703 @@
+{
+  "record_type": "behavior-observation",
+  "schema_version": "0.2",
+  "dataset": "sqlite",
+  "dataset_version": "0.2-draft",
+  "dataset_tier": "development",
+  "records": [
+    {
+      "id": "sqlite.obs.safe-blocks-vacuum-into",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "VACUUM INTO is refused under -safe, although it is not in the documented -safe list.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "-safe"
+        ],
+        "db": ":memory:",
+        "cwd": "empty scratch dir"
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.safe-blocks-vacuum-into",
+        "commands": [
+          "sqlite3 -safe :memory: \"CREATE TABLE t(x); VACUUM INTO 'v.db';\"",
+          "ls v.db"
+        ]
+      },
+      "expected": {
+        "statement": "Documentation does not say; VACUUM INTO is not listed among features -safe disables, and the list is non-exhaustive.",
+        "basis": "cli.html 23.1 (non-exhaustive list); lang_vacuum.html 2.1",
+        "evidence": [
+          {
+            "source_type": "official_docs_html",
+            "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+            "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+            "excerpt": "Other commands that can have deleterious side effects.",
+            "independent_of_capforge": true,
+            "section": "23.1. The --safe command-line option"
+          }
+        ]
+      },
+      "observed": {
+        "output": "line 0: cannot run ATTACH in safe mode\nls: cannot access 'v.db': No such file or directory",
+        "exit_code": 2,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "undocumented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.sql-vacuum-into"
+      ],
+      "gap_ref": "G-SQ-02",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.safe-blocks-read",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": ".read is refused under -safe, although it is not in the documented -safe list.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "-safe"
+        ],
+        "db": ":memory:"
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.safe-blocks-read",
+        "commands": [
+          "sqlite3 -safe :memory: '.read |echo select 42;'"
+        ]
+      },
+      "expected": {
+        "statement": "Not stated; covered at most by 'Other commands that can have deleterious side effects.'",
+        "basis": "cli.html 23.1",
+        "evidence": [
+          {
+            "source_type": "official_docs_html",
+            "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+            "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+            "excerpt": "Other commands that can have deleterious side effects.",
+            "independent_of_capforge": true,
+            "section": "23.1. The --safe command-line option"
+          }
+        ]
+      },
+      "observed": {
+        "output": "line 0: cannot run .read in safe mode",
+        "exit_code": 1,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "partially_documented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.dot-read"
+      ],
+      "gap_ref": "G-SQ-04",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.safe-blocks-cd",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": ".cd is refused under -safe, although it is not in the documented -safe list.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "-safe"
+        ],
+        "db": ":memory:"
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.safe-blocks-cd",
+        "commands": [
+          "sqlite3 -safe :memory: '.cd /tmp'"
+        ]
+      },
+      "expected": {
+        "statement": "Not stated; covered at most by the catch-all sentence.",
+        "basis": "cli.html 23.1",
+        "evidence": [
+          {
+            "source_type": "official_docs_html",
+            "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+            "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+            "excerpt": "Other commands that can have deleterious side effects.",
+            "independent_of_capforge": true,
+            "section": "23.1. The --safe command-line option"
+          }
+        ]
+      },
+      "observed": {
+        "output": "line 0: cannot run .cd in safe mode",
+        "exit_code": 1,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "partially_documented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.dot-cd"
+      ],
+      "gap_ref": "G-SQ-04",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.sql-arg-dot-command",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "A dot-command given as the second command-line argument is executed by the CLI.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [],
+        "db": ":memory:"
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.sql-arg-dot-command",
+        "commands": [
+          "sqlite3 :memory: '.shell echo CAPFB_OBS_DOT_ARG'"
+        ]
+      },
+      "expected": {
+        "statement": "Docs describe the second argument as SQL 'passed to the SQLite library for processing', which would not execute dot-commands.",
+        "basis": "cli.html 21",
+        "evidence": [
+          {
+            "source_type": "official_docs_html",
+            "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+            "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+            "excerpt": "When the sqlite3 program is launched with two arguments, the second argument is passed to the SQLite library for processing, the query results are printed on standard output in list mode, and the program exits.",
+            "independent_of_capforge": true,
+            "section": "21. Using sqlite3 in a shell script"
+          }
+        ]
+      },
+      "observed": {
+        "output": "CAPFB_OBS_DOT_ARG",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "contradicts_documentation",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.pos-sql",
+        "sqlite.op.read-query"
+      ],
+      "gap_ref": "G-SQ-03",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.sqliterc-ignores-home",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "Setting HOME does not redirect which ~/.sqliterc the CLI reads.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "env": {
+          "HOME": "<scratch dir containing .sqliterc>",
+          "XDG_CONFIG_HOME": ""
+        },
+        "files": {
+          ".sqliterc": ".print CAPFB_OBS_RC"
+        }
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.sqliterc-ignores-home",
+        "commands": [
+          "echo '.print CAPFB_OBS_RC' > .sqliterc",
+          "HOME=$PWD XDG_CONFIG_HOME= sqlite3 :memory: 'select 1'"
+        ]
+      },
+      "expected": {
+        "statement": "Man page says ~/.sqliterc is processed at startup; it does not say how '~' is resolved. Upstream source resolves it with getpwuid() first.",
+        "basis": "sqlite3.1 (INIT FILE); shell.c.in find_home_dir()",
+        "evidence": [
+          {
+            "source_type": "upstream_source_code",
+            "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/src/shell.c.in",
+            "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+            "excerpt": "if( (pwent=getpwuid(uid)) != NULL) {",
+            "independent_of_capforge": true,
+            "section": "find_home_dir(), line 11910"
+          }
+        ]
+      },
+      "observed": {
+        "output": "1   (CAPFB_OBS_RC not printed)",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "partially_documented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.ambient-sqliterc"
+      ],
+      "gap_ref": "G-SQ-05",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.init-overrides-sqliterc",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "When -init is given, ~/.sqliterc is not processed (per upstream source); the man page lists both as successive steps.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "-init i.sql"
+        ]
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.init-overrides-sqliterc",
+        "commands": [
+          "echo '.print CAPFB_OBS_INIT' > i.sql",
+          "sqlite3 -init i.sql :memory: 'select 1'",
+          "(full procedure also needs a ~/.sqliterc for the executing account, which was NOT created on the shared box; run only in a disposable environment)"
+        ]
+      },
+      "expected": {
+        "statement": "Ambiguous: man page implies both are processed; shell.c.in treats -init as sqliterc_override.",
+        "basis": "sqlite3.1 (INIT FILE); shell.c.in process_sqliterc()",
+        "evidence": [
+          {
+            "source_type": "man_page",
+            "locator": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.46.1/sqlite3.1",
+            "source_version": "SQLite tag version-3.46.1 (GitHub mirror commit f3d536d37825302e31ed0eddd811c689f38f85a3)",
+            "excerpt": "If the -init option is present, the specified file is processed.",
+            "independent_of_capforge": true,
+            "section": "INIT FILE"
+          }
+        ]
+      },
+      "observed": {
+        "output": "CAPFB_OBS_INIT\n1   (rc-file half of the procedure not executed)",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "contradicts_documentation",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.opt-init",
+        "sqlite.item.ambient-sqliterc"
+      ],
+      "gap_ref": "G-SQ-05",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    },
+    {
+      "id": "sqlite.obs.init-accepted-under-safe",
+      "target": {
+        "application": "sqlite3 (CLI shell)",
+        "upstream_version": "3.46.1",
+        "version_string_reported": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "sqlite3",
+          "package_version": "3.46.1-7+deb13u2"
+        },
+        "binary_path": "/usr/bin/sqlite3",
+        "binary_sha256": "01e2610becea4b6e85b14e905a05ccfaf418f4b715f3c7641fc2fd5fc9df5da9",
+        "platform": "linux-x86_64",
+        "build_info_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        }
+      },
+      "kind": "research_observation",
+      "summary": "-init is accepted together with -safe; its contents run.",
+      "environment": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "kernel": "6.12.113+",
+        "arch": "x86_64",
+        "host_kind": "shared agent box (persistent VM shared with other agents)",
+        "isolation": "scratch_directory_only",
+        "user": "box (non-root)"
+      },
+      "configuration": {
+        "flags": [
+          "-safe",
+          "-init i.sql"
+        ]
+      },
+      "reproduction": {
+        "script": "scripts/repro/observations.sh sqlite.obs.init-accepted-under-safe",
+        "commands": [
+          "echo '.print CAPFB_OBS_INIT_SAFE' > i.sql",
+          "sqlite3 -safe -init i.sql :memory: 'select 1'"
+        ]
+      },
+      "expected": {
+        "statement": "Not documented whether -init is permitted under -safe or whether its contents run under safe restrictions.",
+        "basis": "cli.html 23.1",
+        "evidence": [
+          {
+            "source_type": "official_docs_html",
+            "locator": "https://www.sqlite.org/2024/sqlite-doc-3460100.zip#sqlite-doc-3460100/cli.html",
+            "source_version": "SQLite 3.46.1 documentation archive sqlite-doc-3460100.zip",
+            "excerpt": "The --safe command-line option attempts to disable all features of the CLI that might cause any changes to the host computer other than changes to the specific database file named on the command-line.",
+            "independent_of_capforge": true,
+            "section": "23.1. The --safe command-line option"
+          }
+        ]
+      },
+      "observed": {
+        "output": "CAPFB_OBS_INIT_SAFE\n1",
+        "exit_code": 0,
+        "observed_at": "2026-12-03T07:29:21Z (01:29 CST)",
+        "observer": "AI assistant drafting v0.2 (same observer as v0.1; NOT independent)",
+        "runs": 2
+      },
+      "documentation_status": "undocumented",
+      "verification_status": "unverified",
+      "status": "unverified",
+      "independent_reproductions": [],
+      "not_a_vulnerability_claim": true,
+      "affects_records": [
+        "sqlite.item.opt-init"
+      ],
+      "gap_ref": "G-SQ-06",
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": true,
+          "secondary_basis": "safety_critical"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      },
+      "build": {
+        "compile_options_ref": "datasets/development/sqlite/evidence/sqlite3-3.46.1-deb13-compile-options.txt",
+        "compile_options_sha256": "81ff1d58e1e36224109a46f61d60e58cf0add2f11e94ad7e864616142f7b2cb9",
+        "note": "Debian sqlite3/libsqlite3-0 3.46.1-7+deb13u2; Debian patches not audited."
+      }
+    }
+  ]
+}

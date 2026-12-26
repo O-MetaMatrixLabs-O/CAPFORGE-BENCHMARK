@@ -1,0 +1,166 @@
+{
+  "record_type": "execution-context",
+  "schema_version": "0.2",
+  "dataset": "jq",
+  "dataset_version": "0.2-draft",
+  "dataset_tier": "development",
+  "records": [
+    {
+      "id": "jq.ctx.cli-default",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "target_cli_direct",
+      "description": "jq invoked directly by the executing account with its inherited environment and HOME.",
+      "settings": {
+        "argv_prefix": [
+          "jq"
+        ],
+        "environment": "inherited",
+        "home": "the executing account's HOME"
+      },
+      "status": "specification",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "The default search path is the search path given to the `-L` command-line option, else `[\"~/.jq\", \"$ORIGIN/../lib/jq\", \"$ORIGIN/../lib\"]`.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    },
+    {
+      "id": "jq.ctx.scrubbed-harness",
+      "target": {
+        "application": "jq",
+        "upstream_version": "1.7.1",
+        "version_string_reported": "jq-1.7",
+        "distribution": {
+          "name": "Debian GNU/Linux 13 (trixie)",
+          "package": "jq",
+          "package_version": "1.7.1-6+deb13u4"
+        },
+        "binary_path": "/usr/bin/jq",
+        "binary_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be",
+        "platform": "linux-x86_64",
+        "library": {
+          "path": "/usr/lib/x86_64-linux-gnu/libjq.so.1.0.4",
+          "sha256": "5c12825b9510d0b4c0f14e769ab5b8134857f96c8b90ff3975de507f67b2a5b8"
+        }
+      },
+      "kind": "wrapper_harness_spec",
+      "description": "Harness specification HS-JQ-1 (hypothetical, untested): environment replaced by {PATH, LC_ALL}; HOME set to an empty scratch directory; `-L <empty scratch dir>` always passed; no file arguments; filter passed after `--`; input on stdin.",
+      "settings": {
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C.UTF-8",
+          "HOME": "<empty scratch dir>"
+        },
+        "forced_args": [
+          "-L",
+          "<empty scratch dir>"
+        ],
+        "file_arguments": "none"
+      },
+      "status": "specification",
+      "evidence": [
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "`$ENV` is an object representing the environment variables as set when the jq program started.",
+          "independent_of_capforge": true,
+          "section": "$ENV, env"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "If `$HOME/.jq` is a file, it is sourced into the main program.",
+          "independent_of_capforge": true,
+          "section": "Modules"
+        },
+        {
+          "source_type": "official_manual",
+          "locator": "https://raw.githubusercontent.com/jqlang/jq/jq-1.7.1/docs/content/manual/v1.7/manual.yml",
+          "source_version": "jq tag jq-1.7.1 (commit 71c2ab509a8628dbbad4bc7b3f98a64aa90d3297)",
+          "excerpt": "Prepend `directory` to the search list for modules. If this option is used then no builtin search list is used.",
+          "independent_of_capforge": true,
+          "section": "Invoking jq"
+        }
+      ],
+      "provenance": {
+        "authored_by": "manual",
+        "author_kind": "ai_assistant",
+        "label_status": "provisional_unreviewed",
+        "review": {
+          "primary_labeler": {
+            "status": "unassigned"
+          },
+          "secondary_labeler": {
+            "status": "unassigned"
+          },
+          "adjudicator": {
+            "status": "not_required"
+          },
+          "secondary_required": false,
+          "secondary_basis": "not_yet_drawn"
+        },
+        "created": "2026-12-03",
+        "notice": "PROVISIONAL AND UNREVIEWED. Drafted by an AI assistant; no appointed human has reviewed it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/disagreement-record.schema.json",
+  "title": "Labeling disagreement and adjudication record (v0.2 proposal)",
+  "type": "object",
+  "required": [
+    "id",
+    "record_ref",
+    "field",
+    "values",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DIS-[0-9]{4}$"
+    },
+    "record_ref": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "field": {
+      "type": "string"
+    },
+    "values": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewer_id",
+          "role",
+          "value",
+          "evidence_cited",
+          "rationale"
+        ],
+        "properties": {
+          "reviewer_id": {
+            "$ref": "common.schema.json#/$defs/reviewer_id"
+          },
+          "role": {
+            "enum": [
+              "primary_labeler",
+              "secondary_labeler"
+            ]
+          },
+          "value": {},
+          "evidence_cited": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "open",
+        "resolved",
+        "escalated"
+      ]
+    },
+    "adjudication": {
+      "type": "object",
+      "required": [
+        "adjudicator_id",
+        "decision",
+        "rule_applied",
+        "evidence_relied_on",
+        "rationale",
+        "date"
+      ],
+      "properties": {
+        "adjudicator_id": {
+          "$ref": "common.schema.json#/$defs/reviewer_id"
+        },
+        "decision": {},
+        "rule_applied": {
+          "type": "string"
+        },
+        "evidence_relied_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "guideline_change_proposed": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "adjudication"
+        ]
+      }
+    }
+  ]
+}

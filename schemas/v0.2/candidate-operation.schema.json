@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://capforge-benchmark.local/schemas/v0.2/candidate-operation.schema.json",
+  "title": "Reference candidate operation (v0.2 proposal)",
+  "description": "A unit of capability a tool-exposure system could reasonably offer, composed of interface items. Operation decomposition is a design choice, not a fact: records list accepted alternatives and are matched by constituent items, not by name.",
+  "type": "object",
+  "required": [
+    "id",
+    "target",
+    "name",
+    "summary",
+    "constituent_items",
+    "matching_rule",
+    "evidence",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/target"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "constituent_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/stable_id"
+      }
+    },
+    "optional_items": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/stable_id"
+      }
+    },
+    "excluded_items": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/stable_id"
+      },
+      "description": "Items that MUST NOT be reachable through this operation for it to keep the referenced permission classification."
+    },
+    "matching_rule": {
+      "type": "string",
+      "description": "How a system-produced operation is matched to this reference (see docs/evaluation-protocol.md section 2)."
+    },
+    "accepted_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permission_ref": {
+      "$ref": "common.schema.json#/$defs/stable_id"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_list"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "ambiguities": {
+      "$ref": "common.schema.json#/$defs/ambiguity"
+    }
+  }
+}
